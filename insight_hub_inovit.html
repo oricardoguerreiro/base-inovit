@@ -2,7 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="theme-color" content="#0474c4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="INOVIT HUB">
+<meta name="description" content="INOVIT Insight HUB - Centro de Comando">
+<link rel="manifest" href="data:application/json;base64,ewoibmFtZSI6IklOT1ZJVCBJbnNpZ2h0IEhVQiIsCiJzaG9ydF9uYW1lIjoiSU5PVklUIEhVQiIsCiJkZXNjcmlwdGlvbiI6IkNlbnRybyBkZSBDb21hbmRvIElOT1ZJVCIsCiJzdGFydF91cmwiOiIuLyIsCiJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsCiJvcmllbnRhdGlvbiI6ImFueSIsCiJ0aGVtZV9jb2xvciI6IiMwNDc0YzQiLAoiYmFja2dyb3VuZF9jb2xvciI6IiNlZWYzZjYiLAoiaWNvbnMiOlt7InNyYyI6Imh0dHBzOi8vcmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbS9vcmljYXJkb2d1ZXJyZWlyby9iYXNlLWlub3ZpdC83NWUwNWMzYmI4MjZjNWVmYThiNGI3MDUxNGYzZTNmOTRlMTMyMDBiL2xvZ29faW5vdml0LnBuZyIsInNpemVzIjoiMTkyeDE5MiIsInR5cGUiOiJpbWFnZS9wbmciLCJwdXJwb3NlIjoiYW55IG1hc2thYmxlIn0seyJzcmMiOiJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vb3JpY2FyZG9ndWVycmVpcm8vYmFzZS1pbm92aXQvNzVlMDVjM2JiODI2YzVlZmE4YjRiNzA1MTRmM2UzZjk0ZTEzMjAwYi9sb2dvX2lub3ZpdC5wbmciLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2UvcG5nIiwicHVycG9zZSI6ImFueSBtYXNrYWJsZSJ9XQp9">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/oricardoguerreiro/base-inovit/75e05c3bb826c5efa8b4b70514f3e3f94e13200b/logo_inovit.png">
 <title>INOVIT | Insight HUB</title>
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/oricardoguerreiro/base-inovit/75e05c3bb826c5efa8b4b70514f3e3f94e13200b/logo_inovit.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -553,7 +560,7 @@ body{
 .crm-tabs{display:flex;gap:12px;margin-bottom:16px;}
 .crm-search-container{display:none;margin-bottom:16px;}
 .crm-search-container input{width:100%;padding:12px 20px;border:1px solid var(--border-color);border-radius:40px;background:var(--glass-bg);font-size:15px;}
-@media (max-width:768px){#sidebar{display:none;}#main-content{margin-left:0;padding:16px;padding-top:84px;}#topbar{padding:0 16px;}}
+@media (max-width:768px){#main-content{margin-left:0;padding:16px;padding-top:84px;}#topbar{padding:0 16px;}}
 .plano-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px;}
 .plano-card .plano-header{display:flex;justify-content:space-between;font-weight:600;flex-wrap:wrap;gap:8px;}
 .plano-card .plano-desc{margin:6px 0;color:var(--text-secondary);}
@@ -873,6 +880,199 @@ input:focus,textarea:focus,select:focus{
 .linhas-duplicadas input{border-color:var(--danger)!important;}
 /* Fix browser autofill on login inputs */
 .login-box input:-webkit-autofill,.login-box input:-webkit-autofill:hover,.login-box input:-webkit-autofill:focus{-webkit-text-fill-color:#fff!important;-webkit-box-shadow:0 0 0 1000px rgba(255,255,255,0.06) inset!important;caret-color:#fff!important;transition:background-color 5000s ease-in-out 0s;}
+
+/* ====== RESPONSIVO MOBILE ====== */
+@media (max-width: 768px){
+  /* Sidebar vira overlay */
+  #sidebar{
+    position:fixed;top:0;left:0;width:280px;height:100vh;
+    transform:translateX(-100%);transition:transform 0.3s ease;
+    z-index:200;padding-top:80px;overflow-y:auto;
+  }
+  #sidebar.open{transform:translateX(0);}
+  #sidebar::before{
+    content:'✕ Fechar';position:absolute;top:10px;right:14px;
+    font-size:18px;cursor:pointer;color:var(--sidebar-text);
+    z-index:201;padding:6px 10px;
+  }
+  /* Botão hamburger no topbar */
+  #mobile-menu-btn{
+    display:flex!important;position:fixed;top:18px;left:18px;z-index:150;
+    background:var(--glass-bg);border:1px solid var(--glass-border);
+    border-radius:10px;width:40px;height:40px;align-items:center;
+    justify-content:center;font-size:20px;cursor:pointer;
+    backdrop-filter:blur(12px);
+  }
+  /* Overlay quando sidebar abre */
+  #sidebar-overlay{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);
+    z-index:199;
+  }
+  #sidebar-overlay.active{display:block;}
+  /* Topbar */
+  #topbar{padding:0 12px 0 60px;height:60px;}
+  #topbar-user{padding:4px 12px;font-size:12px;}
+  #topbar-user #topbar-greeting{display:none;}
+  #topbar-date-filter{flex-wrap:wrap;gap:4px;padding:2px 8px;}
+  #topbar-date-filter input{font-size:11px;width:110px;}
+  #topbar-date-filter span{font-size:10px;}
+  .btn-filter-action,.btn-clear-action{padding:4px 10px;font-size:11px;}
+  #theme-toggle{width:32px;height:32px;font-size:14px;}
+  /* Main content */
+  #main-content{margin-left:0;padding:70px 12px 20px;padding-top:70px;}
+  .panel-title{font-size:22px;}
+  #main-content h1{font-size:20px;}
+  /* KPI cards */
+  .kpi-grid-10{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;}
+  .kpi-card{padding:14px 12px;}
+  .kpi-val{font-size:22px;}
+  .kpi-icon{font-size:22px;}
+  /* Charts */
+  .charts-grid{grid-template-columns:1fr;gap:14px;}
+  .chart-card{padding:14px 12px 8px;}
+  .chart-card .chart-wrapper{min-height:120px;}
+  .chart-card .chart-wrapper canvas{max-height:140px;}
+  /* Client cards */
+  .flex-card-grid{grid-template-columns:1fr;gap:12px;}
+  .client-summary-card{padding:16px;}
+  /* Tables */
+  .modern-table{font-size:12px;}
+  .modern-table th{padding:10px 8px;font-size:10px;}
+  .modern-table td{padding:8px;font-size:12px;}
+  .modern-table-container{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  /* Modais */
+  .modal-fullscreen{padding:10px 8px;}
+  .modal-container{padding:16px 12px 20px;border-radius:14px;}
+  .modal-title{font-size:20px;}
+  .modal-hdr{flex-wrap:wrap;gap:8px;padding-bottom:12px;margin-bottom:16px;}
+  .modal-hdr .panel-actions{flex-wrap:wrap;gap:6px;}
+  .modal-hdr .btn-secondary,.modal-hdr .modal-close{padding:6px 14px;font-size:12px;min-height:34px;}
+  .detail-grid{grid-template-columns:1fr;gap:8px;}
+  .detail-item{padding:4px 0;}
+  /* Bar chart */
+  .bar-chart-container{height:140px;padding:16px 8px 8px;}
+  .bar-chart-fill{width:24px;}
+  /* Prod KPI */
+  .prod-kpi-row{flex-wrap:wrap;gap:10px;}
+  .prod-kpi-item{min-width:120px;padding:14px;}
+  .prod-kpi-item .kpi-number{font-size:24px;}
+  /* CRM */
+  .crm-table{font-size:11px;}
+  .crm-table th{padding:6px 4px;font-size:9px;}
+  .crm-table td{padding:4px;}
+  .crm-table input{font-size:11px;padding:4px;}
+  .crm-actions{gap:6px;}
+  .crm-actions button{font-size:11px;padding:5px 10px;min-height:30px;}
+  /* Kanban */
+  .kanban-board{grid-template-columns:repeat(2,minmax(150px,1fr));gap:10px;}
+  .kanban-card{padding:12px;margin-bottom:8px;}
+  .kanban-card-title{font-size:13px;}
+  /* Formulários */
+  .form-grid-2{grid-template-columns:1fr;}
+  .visita-form-grid{grid-template-columns:1fr;}
+  .user-management-grid{grid-template-columns:1fr;}
+  /* Filtros */
+  .date-filter-box{flex-wrap:wrap;gap:4px;}
+  .equipes-bar{flex-wrap:wrap;gap:6px;padding:10px 12px;}
+  .equipes-bar button{padding:6px 12px;font-size:11px;}
+  .equipes-bar span{font-size:11px;}
+  /* Pagination */
+  .pagination-container{flex-wrap:wrap;gap:6px;padding:10px 8px;}
+  .pagination-container .pagination-buttons button{padding:4px 12px;font-size:12px;min-height:32px;}
+  /* Login */
+  .login-box{padding:32px 20px;max-width:90%;border-radius:18px;}
+  .login-box h2{font-size:22px;}
+  .login-box input{padding:10px 12px;font-size:14px;}
+  /* Watermark */
+  .watermark-bl,.watermark-br{font-size:9px;}
+  /* Search inputs */
+  .search-bar-container input,.inline-search{min-width:140px;font-size:12px;padding:8px 12px;}
+  /* Selects */
+  .select-custom{font-size:12px;padding:6px 12px;}
+}
+@media (max-width: 480px){
+  .kpi-grid-10{grid-template-columns:repeat(2,1fr);}
+  .kpi-val{font-size:18px;}
+  .kpi-card{padding:10px 8px;}
+  .panel-title{font-size:18px;}
+  .modal-title{font-size:18px;}
+  .kanban-board{grid-template-columns:1fr;}
+  .prod-kpi-item{min-width:100px;}
+  .prod-kpi-item .kpi-number{font-size:20px;}
+  .crm-table th,.crm-table td,.crm-table input{font-size:10px;}
+  .login-box{padding:24px 16px;}
+  .login-box h2{font-size:18px;}
+  #topbar{padding:0 8px 0 52px;}
+  #main-content{padding:65px 8px 16px;}
+}
+
+
+/* ============ CEO WEEKLY REPORT: PRINT PDF + NEW COMPONENTS ============ */
+@media print {
+  @page { margin: 10mm; size: A4; }
+  body { background: #fff !important; }
+  .panel-actions, .btn-secondary, .btn-primary, .modal-close,
+  .search-bar-container, .equipes-bar, .print-header { }
+  .kpi-card, .chart-card, .exec-card, .capacity-card, .health-card,
+  .client-summary-card, .tech-summary-card { page-break-inside: avoid; }
+  canvas { max-width: 100% !important; }
+  .section-panel { display: block !important; }
+  /* Elementos marcados como print-hidden não aparecem */
+  .print-hidden { display: none !important; }
+}
+/* Executive Summary */
+.exec-summary{margin-bottom:20px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius);padding:18px;}
+.exec-summary-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.exec-summary-title h3{font-size:18px;font-weight:600;color:var(--blue-dark);font-family:Poppins;margin:0;}
+.exec-period-badge{font-size:11px;font-family:'JetBrains Mono';color:var(--text-muted);text-transform:uppercase;}
+.exec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;}
+.exec-card{background:#fff;border-radius:10px;padding:14px;border-left:4px solid var(--border-color);box-shadow:0 1px 3px rgba(0,0,0,0.06);cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;}.exec-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.12);}
+.exec-card.green{border-left-color:var(--success);}
+.exec-card.yellow{border-left-color:var(--warn);}
+.exec-card.red{border-left-color:var(--danger);}
+.exec-card-lbl{font-size:11px;color:var(--text-muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;}
+.exec-card-val{font-size:22px;font-weight:700;color:var(--blue-dark);font-family:'JetBrains Mono';}
+.exec-card-wow{font-size:12px;margin-top:4px;font-weight:600;}
+.exec-card-wow.up{color:var(--success);}
+.exec-card-wow.down{color:var(--danger);}
+.exec-card-wow.neutral{color:var(--text-muted);}
+.exec-insights{margin-top:14px;padding:12px;background:rgba(4,116,196,0.06);border-radius:8px;border-left:3px solid var(--blue-primary);}
+.exec-insights h4{font-size:13px;font-weight:600;color:var(--blue-dark);margin:0 0 6px 0;}
+.exec-insights ul{margin:0;padding-left:18px;}
+.exec-insights li{font-size:13px;color:var(--text-secondary);margin-bottom:3px;line-height:1.4;}
+/* Capacity Analysis */
+.capacity-section{margin-top:24px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius);padding:20px;}
+.capacity-section h3{font-size:18px;font-weight:600;color:var(--blue-dark);font-family:Poppins;margin:0 0 4px 0;}
+.capacity-subtitle{font-size:12px;color:var(--text-muted);margin-bottom:16px;}
+.capacity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px;}
+.capacity-card{background:#fff;border-radius:10px;padding:14px;text-align:center;border:1px solid var(--border-color);}
+.capacity-card-lbl{font-size:11px;color:var(--text-muted);text-transform:uppercase;font-weight:600;margin-bottom:6px;}
+.capacity-card-val{font-size:24px;font-weight:700;color:var(--blue-primary);font-family:'JetBrains Mono';}
+.capacity-card-desc{font-size:11px;color:var(--text-muted);margin-top:4px;}
+.capacity-verdict{padding:16px;border-radius:10px;font-size:14px;line-height:1.5;margin-top:8px;}
+.capacity-verdict.ok{background:rgba(40,167,69,0.10);border-left:4px solid var(--success);color:#1a5e2a;}
+.capacity-verdict.warn{background:rgba(249,168,37,0.12);border-left:4px solid var(--warn);color:#7a5400;}
+.capacity-verdict.crit{background:rgba(220,53,69,0.10);border-left:4px solid var(--danger);color:#7a1420;}
+.capacity-verdict strong{font-size:16px;}
+/* CSAT Risk */
+.csat-risk-section{margin-top:16px;}
+.risk-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;}
+.risk-badge.high{background:rgba(220,53,69,0.15);color:var(--danger);}
+.risk-badge.medium{background:rgba(249,168,37,0.15);color:var(--warn);}
+.risk-badge.low{background:rgba(40,167,69,0.15);color:var(--success);}
+.risk-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;}
+/* Client Health */
+.health-section{margin-top:24px;}
+.health-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;}
+.health-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:10px;padding:14px;cursor:pointer;transition:transform 0.15s;border-left:4px solid var(--border-color);}
+.health-card:hover{transform:translateY(-2px);}
+.health-card.healthy{border-left-color:var(--success);}
+.health-card.attention{border-left-color:var(--warn);}
+.health-card.critical{border-left-color:var(--danger);}
+.health-card-title{font-weight:600;font-size:14px;margin-bottom:8px;color:var(--blue-dark);}
+.health-card-score{font-size:28px;font-weight:700;font-family:'JetBrains Mono';margin-bottom:4px;}
+.health-card-metrics{font-size:11px;color:var(--text-muted);line-height:1.5;}
+
 </style>
 </head>
 <body>
@@ -898,10 +1098,17 @@ input:focus,textarea:focus,select:focus{
 <div id="brand-logo"><img src="https://raw.githubusercontent.com/oricardoguerreiro/base-inovit/75e05c3bb826c5efa8b4b70514f3e3f94e13200b/logo_inovit.png" alt="Inovit"></div>
 <div class="watermark-bl">v50.0 (Estável Local)</div>
 <div class="watermark-br">Desenvolvido por Ricardo Guerreiro</div>
+<div id="mobile-menu-btn" style="display:none;" onclick="toggleSidebarMobile()">☰</div><div id="sidebar-overlay" onclick="toggleSidebarMobile()"></div>
 <div id="topbar">
 <div style="display:flex; align-items:center; gap:16px; margin-left:auto;">
 <div class="date-filter-box" id="topbar-date-filter" style="display:none;">
 <span>PERÍODO</span><input type="date" id="filter-from"><span>até</span><input type="date" id="filter-to">
+<span style="margin-left:8px;">MODALIDADE</span>
+<select id="filter-modalidade" onchange="applyFilters()" style="padding:6px 10px;border-radius:6px;border:1px solid var(--border-color);background:var(--glass-bg);font-size:13px;font-family:'JetBrains Mono';cursor:pointer;">
+<option value="Todos">Todos</option>
+<option value="Remoto">Remoto</option>
+<option value="Presencial">Presencial</option>
+</select>
 <button class="btn-filter-action" onclick="applyFilters()">Filtrar</button>
 <button class="btn-clear-action" onclick="clearGlobalFilters()">Limpar</button>
 </div>
@@ -940,19 +1147,27 @@ input:focus,textarea:focus,select:focus{
 <div class="panel-header" style="border-bottom:none; padding-bottom:0; margin-top:-8px;">
 <div class="panel-actions" data-html2canvas-ignore="true">
 <button class="btn-secondary" onclick="exportPanelToJPG('panel-global','Global')">JPG</button>
-<button class="btn-secondary" onclick="openExportPdfPopup('panel-global','Global')">PDF</button>
+<button class="btn-secondary" onclick="exportToPrintPDF('panel-global','Global')">PDF</button>
 <button class="btn-secondary" onclick="exportCSV()">📥 CSV</button>
 </div>
+</div>
+<div class="exec-summary" id="exec-summary-container" style="display:none;">
+<div class="exec-summary-title"><h3>📋 Sumário Executivo — Reunião Semanal</h3><span class="exec-period-badge" id="exec-period-label"></span></div>
+<div class="exec-grid" id="exec-grid"></div>
+<div class="exec-insights" id="exec-insights"><h4>💡 Insights & Alertas</h4><ul id="exec-insights-list"></ul></div>
 </div>
 <div class="kpi-grid-10" id="global-kpi-container">
 <div class="kpi-card" onclick="openGlobalDrilldown('sla')"><div class="kpi-icon">📊</div><div class="kpi-lbl">SLA Global</div><div class="kpi-val" id="kpi-sla-global">0.0%</div><div class="kpi-desc">Conformidade estrita</div></div>
 <div class="kpi-card" onclick="openGlobalDrilldown('clientes')"><div class="kpi-icon">🏢</div><div class="kpi-lbl">Clientes Ativos</div><div class="kpi-val" id="kpi-clientes">0</div><div class="kpi-desc">Entidades mapeadas</div></div>
-<div class="kpi-card" onclick="openGlobalDrilldown('tickets')"><div class="kpi-icon">🎫</div><div class="kpi-lbl">Chamados Únicos</div><div class="kpi-val" id="kpi-tickets">0</div><div class="kpi-desc">Identificados no lote</div></div>
-<div class="kpi-card" onclick="openGlobalDrilldown('acoes')"><div class="kpi-icon">📌</div><div class="kpi-lbl">Chamados Totais</div><div class="kpi-val" id="kpi-acoes">0</div><div class="kpi-desc">Registros processados</div></div>
+<div class="kpi-card" onclick="openGlobalDrilldown('acoes')"><div class="kpi-icon">🎫</div><div class="kpi-lbl">Chamados</div><div class="kpi-val" id="kpi-acoes">0</div><div class="kpi-desc" id="kpi-acoes-desc">Encerrados no período: 0</div></div>
 <div class="kpi-card" onclick="openGlobalDrilldown('dentro-sla')"><div class="kpi-icon">✅</div><div class="kpi-lbl">Dentro do SLA</div><div class="kpi-val" id="kpi-dentro-sla">0</div><div class="kpi-desc">Ações em conformidade</div></div>
 <div class="kpi-card" onclick="openGlobalDrilldown('fora-sla')"><div class="kpi-icon">❌</div><div class="kpi-lbl">Fora do SLA</div><div class="kpi-val" id="kpi-fora-sla">0</div><div class="kpi-desc">Violações de prazo</div></div>
 <div class="kpi-card" onclick="openGlobalDrilldown('backlog')"><div class="kpi-icon">⏳</div><div class="kpi-lbl">Backlog Ativo</div><div class="kpi-val" id="kpi-backlog">0</div><div class="kpi-desc" id="kpi-backlog-desc">Pendentes / Novos</div></div>
-<div class="kpi-card" onclick="openGlobalDrilldown('csat')"><div class="kpi-icon">⭐</div><div class="kpi-lbl">Chamados Avaliados</div><div class="kpi-val" id="kpi-csat">0</div><div class="kpi-desc" id="kpi-csat-desc">Média CSAT</div></div>
+<div class="kpi-card" onclick="openCsatRiskAnalysis()"><div class="kpi-icon">⭐</div><div class="kpi-lbl">Chamados Avaliados</div><div class="kpi-val" id="kpi-csat">0</div><div class="kpi-desc" id="kpi-csat-desc">Média CSAT</div></div>
+<div class="kpi-card"><div class="kpi-icon">🎯</div><div class="kpi-lbl">FCR (1º Contato)</div><div class="kpi-val" id="kpi-fcr">0.0%</div><div class="kpi-desc" id="kpi-fcr-desc">Resolução sem escalonamento</div></div>
+<div class="kpi-card"><div class="kpi-icon">🔄</div><div class="kpi-lbl">Taxa de Reabertura</div><div class="kpi-val" id="kpi-reabertura">0.0%</div><div class="kpi-desc" id="kpi-reabertura-desc">0 reabertos no período</div></div>
+<div class="kpi-card"><div class="kpi-icon">⚡</div><div class="kpi-lbl">Tempo 1ª Resposta</div><div class="kpi-val" id="kpi-frt">0.0h</div><div class="kpi-desc" id="kpi-frt-desc">FRT médio (abertura→atendimento)</div></div>
+<div class="kpi-card"><div class="kpi-icon">⬆️</div><div class="kpi-lbl">Taxa de Escalonamento</div><div class="kpi-val" id="kpi-escalonamento">0.0%</div><div class="kpi-desc" id="kpi-escalonamento-desc">Transferidos N1→N2/N3</div></div>
 <div class="kpi-card" onclick="openGlobalDrilldown('tecnicos')"><div class="kpi-icon">👨‍💻</div><div class="kpi-lbl">Técnicos</div><div class="kpi-val" id="kpi-tecnicos-count">0</div><div class="kpi-desc">Colaboradores ativos</div></div>
 <div class="kpi-card"><div class="kpi-icon">📂</div><div class="kpi-lbl">Categorias Ativas</div><div class="kpi-val" id="kpi-categorias-count">0</div><div class="kpi-desc">Segmentações</div></div>
 <div class="kpi-card" onclick="openGlobalDrilldown('tipo')"><div class="kpi-icon">📊</div><div class="kpi-lbl">Distribuição de Tipo</div><div class="kpi-val" id="kpi-tipo-predominante" style="font-size:18px;">Incidentes: 0%</div><div class="kpi-desc" id="kpi-tipo-detalhe">Req: 0%</div></div>
@@ -960,6 +1175,22 @@ input:focus,textarea:focus,select:focus{
 <div class="kpi-card" onclick="openGlobalDrilldown('horas')"><div class="kpi-icon">🕒</div><div class="kpi-lbl">Horas Trabalhadas</div><div class="kpi-val" id="kpi-horas-totais">0.0h</div><div class="kpi-desc">Soma da coluna "Tarefas - Duração"</div></div>
 <div class="kpi-card" onclick="abrirListaVisitas(v => true, 'Visitas do Período')"><div class="kpi-icon">🗓️</div><div class="kpi-lbl">Visitas</div><div class="kpi-val" id="kpi-visitas-total">0 / 0</div><div class="kpi-desc" id="kpi-visitas-desc">✅ Realizadas: 0 · 📅 Planejadas: 0</div></div>
 <div class="kpi-card" onclick="abrirDrilldownPlanos()"><div class="kpi-icon">📋</div><div class="kpi-lbl">Planos de Ação</div><div class="kpi-status-list" id="kpi-planos-lista"></div></div>
+</div>
+<div id="comparativo-modalidade" style="margin-top:24px; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius); padding:20px;">
+<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+<h3 style="font-size:18px; font-weight:600; color:var(--blue-dark); font-family:Poppins; margin:0;">⚖️ Operação Remota vs. Presencial (Field Service)</h3>
+<span style="font-size:11px; font-family:'JetBrains Mono'; color:var(--text-muted); text-transform:uppercase;">Comparativo do período filtrado</span>
+</div>
+<div class="charts-grid" style="margin-top:0;">
+<div class="chart-card"><div class="chart-title">📊 Volume de Chamados (%)</div><div class="chart-wrapper" style="min-height:200px;"><canvas id="chart-modalidade-volume"></canvas></div></div>
+<div class="chart-card"><div class="chart-title">📊 SLA por Modalidade (%)</div><div class="chart-wrapper" style="min-height:200px;"><canvas id="chart-modalidade-sla"></canvas></div></div>
+</div>
+<div style="margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;" id="comparativo-visitas-grid">
+<div class="kpi-card"><div class="kpi-icon">🚗</div><div class="kpi-lbl">Tempo Médio Deslocamento</div><div class="kpi-val" id="kpi-visita-desloc">—</div><div class="kpi-desc">Visitas presenciais</div></div>
+<div class="kpi-card"><div class="kpi-icon">🔧</div><div class="kpi-lbl">Tempo Médio Atendimento</div><div class="kpi-val" id="kpi-visita-atend">—</div><div class="kpi-desc">No cliente (field service)</div></div>
+<div class="kpi-card"><div class="kpi-icon">📅</div><div class="kpi-lbl">Visitas por Técnico</div><div class="kpi-val" id="kpi-visita-por-tec">—</div><div class="kpi-desc">Média do período</div></div>
+<div class="kpi-card"><div class="kpi-icon">🏢</div><div class="kpi-lbl">Clientes c/ Visita</div><div class="kpi-val" id="kpi-visita-clientes">—</div><div class="kpi-desc">Atendidos presencialmente</div></div>
+</div>
 </div>
 <div class="charts-grid">
 <div class="chart-card" onclick="openGlobalDrilldown('sla')"><div class="chart-title">📊 SLA Global</div><div class="chart-wrapper"><canvas id="chart-sla"></canvas></div></div>
@@ -971,13 +1202,17 @@ input:focus,textarea:focus,select:focus{
 <div style="margin-top:20px;"><div class="chart-card" style="max-width:500px; margin:0 auto;"><div class="chart-title">⭐ Distribuição das Notas CSAT</div><div class="chart-wrapper" style="min-height:150px;"><canvas id="chart-csat-dist"></canvas></div></div></div>
 </div>
 <div id="panel-cliente" class="section-panel">
-<div class="panel-header"><h2 class="panel-title">Operações por Unidade / Cliente</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-cliente','Clientes')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('panel-cliente','Clientes')">PDF</button><button class="btn-secondary" onclick="exportCSV()">📥 CSV</button></div></div>
+<div class="panel-header"><h2 class="panel-title">Operações por Unidade / Cliente</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-cliente','Clientes')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('panel-cliente','Clientes')">PDF</button><button class="btn-secondary" onclick="exportCSV()">📥 CSV</button></div></div>
 <p style="margin-bottom:16px; color:var(--text-muted);">Clique em qualquer cartão para acionar a <strong>Visão Universal do Cliente</strong>.</p>
 <div class="search-bar-container" style="margin-bottom:16px;"><input type="text" id="client-search-input" placeholder="Pesquisar cliente por nome..." onkeyup="filterClientCards()"></div>
+<div class="health-section" id="health-section-wrap">
+<h3 style="font-size:16px;font-weight:600;color:var(--blue-dark);margin-bottom:12px;">🏥 Saúde dos Clientes (Risco de Churn)</h3>
+<div class="health-grid" id="health-grid"></div>
+</div>
 <div class="flex-card-grid" id="grid-clientes-cards"></div>
 </div>
 <div id="panel-chamado" class="section-panel">
-<div class="panel-header"><h2 class="panel-title">Reincidência Volumétrica e Categoria de Chamados</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-chamado','Categorias')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('panel-chamado','Categorias')">PDF</button><button class="btn-secondary" onclick="exportCSV()">📥 CSV</button></div></div>
+<div class="panel-header"><h2 class="panel-title">Reincidência Volumétrica e Categoria de Chamados</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-chamado','Categorias')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('panel-chamado','Categorias')">PDF</button><button class="btn-secondary" onclick="exportCSV()">📥 CSV</button></div></div>
 <div style="background:var(--glass-bg); padding:16px 20px; border:1px solid var(--glass-border); border-radius:var(--radius); display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:20px;" data-html2canvas-ignore="true">
 <div><label style="display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:4px;">Filtrar por Cliente:</label><select id="select-chamado-client" class="select-custom" onchange="applyFilters()"></select></div>
 <div style="flex:1; display:flex; align-items:flex-end; gap:10px;"><div style="flex:1;"><label style="display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:4px;">Pesquisa Global:</label><input type="text" id="chamado-global-search-input" placeholder="Digite termos..." class="select-custom" style="width:100%;" onkeydown="if(event.key==='Enter') filterPorChamadoTableAndChartsManual()"></div><button class="btn-primary" onclick="filterPorChamadoTableAndChartsManual()">Pesquisar</button><button class="btn-secondary" onclick="clearPorChamadoSearchManual()">Limpar</button></div>
@@ -1008,19 +1243,25 @@ input:focus,textarea:focus,select:focus{
 </div>
 </div>                                                    <!-- fecha #panel-chamado -->
 <div id="panel-tecnicos" class="section-panel">
-<div class="panel-header"><h2 class="panel-title">Desempenho e Produtividade de Técnicos</h2><div class="panel-actions" data-html2canvas-ignore="true"><select id="select-tecnicos-client" class="select-custom" style="min-width:160px;" onchange="applyFilters()"></select><button class="btn-secondary" onclick="exportPanelToJPG('panel-tecnicos','Tecnicos')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('panel-tecnicos','Tecnicos')">PDF</button><button class="btn-secondary" onclick="exportCSV()">📥 CSV</button></div></div>
+<div class="panel-header"><h2 class="panel-title">Desempenho e Produtividade de Técnicos</h2><div class="panel-actions" data-html2canvas-ignore="true"><select id="select-tecnicos-client" class="select-custom" style="min-width:160px;" onchange="applyFilters()"></select><button class="btn-secondary" onclick="exportPanelToJPG('panel-tecnicos','Tecnicos')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('panel-tecnicos','Tecnicos')">PDF</button><button class="btn-secondary" onclick="exportCSV()">📥 CSV</button></div></div>
 <div class="search-bar-container" style="margin-bottom:16px;"><input type="text" id="tech-search-input" placeholder="Pesquisar técnico por nome..." onkeyup="filterTechCards()"></div>
 <div class="flex-card-grid" id="grid-tecnicos-cards"></div>
+<div class="capacity-section" id="capacity-section">
+<h3>📈 Análise de Capacidade da Equipe</h3>
+<div class="capacity-subtitle">Baseado nos últimos 6 meses de atendimentos — projeção de capacidade ociosa e potencial de expansão</div>
+<div class="capacity-grid" id="capacity-grid"></div>
+<div class="capacity-verdict" id="capacity-verdict"></div>
+</div>
 </div>
 <div id="panel-backlog" class="section-panel">
-<div class="panel-header"><h2 class="panel-title">⏳ Backlog (Pendentes de Execução)</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-backlog','Backlog')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('panel-backlog','Backlog')">PDF</button><button class="btn-secondary" onclick="exportCSV()">📥 CSV</button></div></div>
+<div class="panel-header"><h2 class="panel-title">⏳ Backlog (Pendentes de Execução)</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-backlog','Backlog')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('panel-backlog','Backlog')">PDF</button><button class="btn-secondary" onclick="exportCSV()">📥 CSV</button></div></div>
 <p style="margin-bottom:16px; color:var(--text-muted);">Chamados com status <strong>"Novo"</strong>, <strong>"Pendente"</strong>, <strong>"Em atendimento (Atribuído)"</strong> ou <strong>"Em atendimento (Planejado)"</strong> – conforme definição ITIL.</p>
 <div class="search-bar-container" style="margin-bottom:16px;"><input type="text" id="backlog-search-input" placeholder="Pesquisar cliente no backlog..." onkeyup="filterBacklogSummaryCards()"></div>
 <h3 style="font-size:14px; font-family:'JetBrains Mono'; color:var(--text-muted); text-transform:uppercase; margin-bottom:12px;">Volume Consolidado por Cliente</h3>
 <div class="flex-card-grid" id="grid-backlog-summary-cards" style="margin-bottom:24px;"></div>
 </div>
 <div id="panel-acoes" class="section-panel">
-<div class="panel-header"><h2 class="panel-title">📋 Planos de Ação</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-acoes','PlanosAcao')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('panel-acoes','PlanosAcao')">PDF</button><button class="btn-primary" onclick="abrirFormPlanoAcao()">➕ Novo Plano</button></div></div>
+<div class="panel-header"><h2 class="panel-title">📋 Planos de Ação</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-acoes','PlanosAcao')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('panel-acoes','PlanosAcao')">PDF</button><button class="btn-primary" onclick="abrirFormPlanoAcao()">➕ Novo Plano</button></div></div>
 <p style="color:var(--text-muted); margin-bottom:16px;">Gerencie planos de ação, melhorias e iniciativas estratégicas.</p>
 <div class="search-bar-container" style="margin-bottom:16px;"><input type="text" id="pesquisa-planos-global" placeholder="🔍 Pesquisa global em todos os Planos de Ação..." oninput="filtrarPlanosGlobal()"></div>
 <div style="background:var(--glass-bg); padding:10px 16px; border:1px solid var(--glass-border); border-radius:var(--radius); margin-bottom:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -1032,7 +1273,7 @@ input:focus,textarea:focus,select:focus{
 <div id="lista-planos-acoes"></div>
 </div>
 <div id="panel-visitas" class="section-panel">
-<div class="panel-header"><h2 class="panel-title">🗓️ Visitas e Relacionamento</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-visitas','Visitas')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('panel-visitas','Visitas')">PDF</button><button class="btn-primary" onclick="abrirFormVisita()">➕ Nova Visita</button></div></div>
+<div class="panel-header"><h2 class="panel-title">🗓️ Visitas e Relacionamento</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-visitas','Visitas')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('panel-visitas','Visitas')">PDF</button><button class="btn-primary" onclick="abrirFormVisita()">➕ Nova Visita</button></div></div>
 <div class="prod-kpi-row">
 <div class="prod-kpi-item" onclick="abrirListaVisitas(v => v.status === 'Realizada', 'Visitas Realizadas')"><div class="kpi-label">Visitas Realizadas</div><div class="kpi-number" id="visitas-realizadas">0</div></div>
 <div class="prod-kpi-item" onclick="abrirListaVisitas(v => v.status === 'Planejada', 'Visitas Planejadas')"><div class="kpi-label">Visitas Planejadas</div><div class="kpi-number" id="visitas-planejadas">0</div></div>
@@ -1049,7 +1290,7 @@ input:focus,textarea:focus,select:focus{
 <div class="kanban-board" id="kanban-visitas-board"></div>
 </div>
 <div id="panel-crm" class="section-panel">
-<div class="panel-header"><h2 class="panel-title">📋 CRM</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-crm','CRM')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('panel-crm','CRM')">PDF</button></div></div>
+<div class="panel-header"><h2 class="panel-title">📋 CRM</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-crm','CRM')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('panel-crm','CRM')">PDF</button></div></div>
 <div class="crm-tabs"><button class="btn-crm-tab active-tab" id="crm-tab-decisores" onclick="switchCrmTab('decisores')">👤 Decisores</button><button class="btn-crm-tab" id="crm-tab-geral" onclick="switchCrmTab('geral')">📄 Geral</button></div>
 <div class="crm-search-container" id="crm-search-container"><input type="text" id="crm-search-input" placeholder="🔍 Pesquisar em Geral..." oninput="applyCrmFilter()"></div>
 <div class="crm-actions"><button class="btn-crm-save" onclick="saveCrmData()">💾 Salvar</button><button class="btn-crm-add" onclick="addCrmRow()">➕ Adicionar Linha</button><button class="btn-crm-copy" onclick="resetCrmData()">🔄 Recarregar do GitHub</button></div>
@@ -1087,7 +1328,7 @@ input:focus,textarea:focus,select:focus{
 </div>
 </div>
 <div id="panel-atendentes" class="section-panel">
-  <div class="panel-header"><h2 class="panel-title">🧑‍💼 Gestão de Atendentes</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-atendentes','Atendentes')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('panel-atendentes','Atendentes')">PDF</button></div></div>
+  <div class="panel-header"><h2 class="panel-title">🧑‍💼 Gestão de Atendentes</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-atendentes','Atendentes')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('panel-atendentes','Atendentes')">PDF</button></div></div>
   <p style="color:var(--text-muted); margin-bottom:16px;">Defina qual atendente pertence a qual equipe. Essas informações serão refletidas nos relatórios do menu <strong>Técnicos</strong>.</p>
   <div class="user-management-grid">
     <div class="user-list-card">
@@ -1112,7 +1353,7 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
   <div id="panel-usuarios" class="section-panel">
-<div class="panel-header"><h2 class="panel-title">👥 Gestão de Usuários e Permissões</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-usuarios','Usuarios')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('panel-usuarios','Usuarios')">PDF</button></div></div>
+<div class="panel-header"><h2 class="panel-title">👥 Gestão de Usuários e Permissões</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('panel-usuarios','Usuarios')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('panel-usuarios','Usuarios')">PDF</button></div></div>
 <p style="color:var(--text-muted); margin-bottom:16px;">Gerencie usuários e defina permissões de acesso por módulo.</p>
 <div class="backup-actions" data-html2canvas-ignore="true">
 <button class="btn-backup" onclick="exportUsersBackup()">📤 Exportar Usuários</button>
@@ -1145,14 +1386,15 @@ input:focus,textarea:focus,select:focus{
 </div>
 
 <!-- ===== MODAIS ===== -->
-<div id="modal-ticket-list" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="ticket-list-title">Lista de Chamados</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('modal-ticket-list','Lista_Chamados')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('modal-ticket-list','Lista_Chamados')">PDF</button><button class="modal-close" onclick="closeModal('modal-ticket-list')">Fechar</button></div></div><div class="modern-table-container"><table class="modern-table" id="ticket-list-table"><thead id="ticket-list-thead"></thead><tbody id="ticket-list-tbody"></tbody></table></div><div class="pagination-container"><span class="info" id="ticket-list-info"></span><div class="pagination-buttons" id="ticket-list-buttons"></div></div></div></div>
+<div id="modal-ticket-list" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="ticket-list-title">Lista de Chamados</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('modal-ticket-list','Lista_Chamados')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('modal-ticket-list','Lista_Chamados')">PDF</button><button class="modal-close" onclick="closeModal('modal-ticket-list')">Fechar</button></div></div><div class="modern-table-container"><table class="modern-table" id="ticket-list-table"><thead id="ticket-list-thead"></thead><tbody id="ticket-list-tbody"></tbody></table></div><div class="pagination-container"><span class="info" id="ticket-list-info"></span><div class="pagination-buttons" id="ticket-list-buttons"></div></div></div></div>
 <div id="modal-category-tickets" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="category-tickets-title"></h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-category-tickets')">Fechar</button></div></div><div class="modern-table-container"><table class="modern-table" id="category-tickets-table"><thead><tr><th>ID</th><th>Cliente</th><th>Título</th><th>Abertura</th><th>Solução</th><th>Técnico</th></tr></thead><tbody id="category-tickets-tbody"></tbody></table></div><div class="pagination-container"><span class="info" id="category-tickets-info"></span><div class="pagination-buttons" id="category-tickets-buttons"></div></div></div></div>
 <div id="modal-ticket-detail" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="ticket-detail-title"></h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-ticket-detail')">Fechar</button></div></div><div id="ticket-detail-content"></div></div></div>
+<div id="modal-csat-risk" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title">⚠️ Análise de Risco CSAT — Avaliadores Críticos</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-csat-risk')">Fechar</button></div></div><div id="csat-risk-content"></div></div></div>
 <div id="modal-technician-detail" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="technician-detail-title"></h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-technician-detail')">Fechar</button></div></div><div id="technician-detail-content"></div></div></div>
 <div id="modal-tech-evaluated" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="tech-evaluated-title"></h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-tech-evaluated')">Fechar</button></div></div><div class="modern-table-container"><table class="modern-table" id="tech-evaluated-table"><thead><tr><th>ID</th><th>Cliente</th><th>Título</th><th>Abertura</th><th>Solução</th><th>CSAT</th></tr></thead><tbody id="tech-evaluated-tbody"></tbody></table></div><div class="pagination-container"><span class="info" id="tech-evaluated-info"></span><div class="pagination-buttons" id="tech-evaluated-buttons"></div></div></div></div>
 <div id="modal-backlog-isolated" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="modal-backlog-isolated-title"></h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-backlog-isolated')">Fechar</button></div></div><div class="modern-table-container"><table class="modern-table" id="table-backlog-isolated-rows"><thead><tr><th>ID</th><th>Entidade</th><th>Título</th><th>Abertura</th><th>Solução</th><th>Técnico</th><th>Equipe</th><th>Status</th></tr></thead><tbody id="backlog-isolated-tbody"></tbody></table></div></div></div>
 <div id="modal-client-tickets-time" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="client-tickets-time-title"></h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-client-tickets-time')">Fechar</button></div></div><div class="modern-table-container"><table class="modern-table" id="client-tickets-time-table"><thead><tr><th>ID</th><th>Título</th><th>Abertura</th><th>Solução</th><th>Duração (h)</th><th>Técnico</th></tr></thead><tbody id="client-tickets-time-tbody"></tbody></table></div></div></div>
-<div id="modal-client-universal" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="modal-client-name">VISÃO UNIVERSAL DO CLIENTE</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('modal-client-universal','Relatorio_Cliente')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('modal-client-universal','Relatorio_Cliente')">PDF</button><button class="modal-close" onclick="closeModal('modal-client-universal')">Fechar</button></div></div>
+<div id="modal-client-universal" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="modal-client-name">VISÃO UNIVERSAL DO CLIENTE</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('modal-client-universal','Relatorio_Cliente')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('modal-client-universal','Relatorio_Cliente')">PDF</button><button class="modal-close" onclick="closeModal('modal-client-universal')">Fechar</button></div></div>
 <div id="report-client-header-tag" style="font-family:'JetBrains Mono'; font-size:14px; color:var(--blue-primary); margin-bottom:12px; font-weight:600; display:flex; justify-content:space-between;"><span id="report-client-name"></span><span id="report-client-hours" style="background:var(--glass-bg); padding:6px 16px; border-radius:var(--radius-sm); border:1px solid var(--glass-border); font-weight:700;"></span></div>
 <div class="kpi-grid-10" id="modal-client-kpis"></div>
 <div style="margin:20px 0;"><h3 class="panel-title" style="font-size:20px; margin-bottom:8px;">Top 20 Requerentes Mais Ativos</h3><div class="modern-table-container"><table class="modern-table" id="modal-client-table-requesters"><thead><tr><th>Rank</th><th>Nome do Requerente</th><th>Quantidade</th><th>Percentual</th><th>Horas</th></tr></thead><tbody id="modal-requesters-tbody"></tbody></table></div></div>
@@ -1199,6 +1441,8 @@ input:focus,textarea:focus,select:focus{
 <div class="visita-form-group"><label>Data *</label><input type="date" id="visita-data" required></div>
 <div class="visita-form-group"><label>Hora</label><input type="time" id="visita-hora"></div>
 <div class="visita-form-group"><label>Local</label><input type="text" id="visita-local"></div>
+<div class="visita-form-group"><label>🚗 Deslocamento (min)</label><input type="number" id="visita-desloc" min="0" placeholder="ex: 45"></div>
+<div class="visita-form-group"><label>🔧 Atendimento (min)</label><input type="number" id="visita-atend" min="0" placeholder="ex: 90"></div>
 <div class="visita-form-group"><label>📍 Link GPS / Endereço</label><input type="text" id="visita-link-gps" placeholder="Ex: https://maps.google.com/?q=... ou Rua, nº, cidade"></div>
 <div class="visita-form-group"><label>Participantes</label><input type="text" id="visita-participantes"></div>
 <div class="visita-form-group"><label>Objetivo</label><input type="text" id="visita-objetivo"></div>
@@ -1226,7 +1470,7 @@ input:focus,textarea:focus,select:focus{
 <div id="modal-visitas-lista" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="modal-visitas-lista-title">Lista de Visitas</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-visitas-lista')">Fechar</button></div></div><div class="modern-table-container"><table class="modern-table" id="modal-visitas-lista-table"><thead><tr><th>Cliente</th><th>Data</th><th>Hora</th><th>Status</th><th>Local</th><th>Link GPS</th></tr></thead><tbody id="modal-visitas-lista-tbody"></tbody></table></div><div class="pagination-container"><span class="info" id="modal-visitas-lista-info">Mostrando 0 de 0</span><div class="pagination-buttons" id="modal-visitas-lista-buttons"></div></div></div></div>
 <div id="modal-lista-planos" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="modal-lista-planos-title">Planos de Ação</h2><button class="modal-close" onclick="closeModal('modal-lista-planos')">Fechar</button></div><div id="modal-lista-planos-content"></div></div></div>
 <div id="modal-evidencias" class="modal-fullscreen"><div class="modal-container" style="max-width:600px;"><div class="modal-hdr"><h2 class="modal-title">📎 Evidências</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-evidencias')">Fechar</button></div></div><div id="evidencias-lista"></div></div></div>
-<div id="modal-relatorio-filtro" class="modal-fullscreen"><div class="modal-container" style="max-width:1400px;"><div class="modal-hdr"><h2 class="modal-title" id="relatorio-filtro-title">Relatório</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('modal-relatorio-filtro','Relatorio_Filtro')">JPG</button><button class="btn-secondary" onclick="openExportPdfPopup('modal-relatorio-filtro','Relatorio_Filtro')">PDF</button><button class="modal-close" onclick="closeModal('modal-relatorio-filtro')">Fechar</button></div></div><div id="relatorio-filtro-content"></div></div></div>
+<div id="modal-relatorio-filtro" class="modal-fullscreen"><div class="modal-container" style="max-width:1400px;"><div class="modal-hdr"><h2 class="modal-title" id="relatorio-filtro-title">Relatório</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="exportPanelToJPG('modal-relatorio-filtro','Relatorio_Filtro')">JPG</button><button class="btn-secondary" onclick="exportToPrintPDF('modal-relatorio-filtro','Relatorio_Filtro')">PDF</button><button class="modal-close" onclick="closeModal('modal-relatorio-filtro')">Fechar</button></div></div><div id="relatorio-filtro-content"></div></div></div>
 <div id="modal-alertas" class="modal-fullscreen"><div class="modal-container" style="max-width:800px;"><div class="modal-hdr"><h2 class="modal-title">🔔 Central de Alertas</h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="btn-secondary" onclick="switchSection('alertas', document.querySelector('.nav-item[data-module=\'usuarios\']')); closeModal('modal-alertas');">⚙️ Configurar</button><button class="modal-close" onclick="closeModal('modal-alertas')">Fechar</button></div></div><div id="alertas-lista"></div></div></div>
 <div id="perm-edit-modal"><div class="perm-edit-box"><h3>Editar Permissões</h3><div id="perm-edit-user" style="font-weight:600; margin-bottom:12px;"></div><div class="perm-checkboxes" id="perm-edit-checkboxes"></div><div><button class="btn-primary" onclick="savePermEdit()">Salvar</button><button class="btn-secondary" onclick="closePermEdit()">Cancelar</button></div></div></div>
 <div id="loading-overlay" class="loading-overlay"><div class="spinner"></div><div class="loading-text" id="loading-text">PROCESSANDO DADOS...</div></div>
@@ -1339,7 +1583,7 @@ function parseDuration(v){if(!v)return 0;if(typeof v==='number')return v;const s
 function findCol(row,kws){if(!row)return null;const keys=Object.keys(row);for(const kw of kws){for(const k of keys){if(k.toLowerCase().trim().includes(kw.toLowerCase().trim()))return k;}}return null;}
 function parseDate(v){if(!v)return null;let d=null;if(v instanceof Date)d=v;else if(typeof v==='string'){v=v.trim();const br=v.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);if(br)d=new Date(+br[3],+br[2]-1,+br[1]);else d=new Date(v);}else if(typeof v==='number'){d=(v>40000&&v<60000)?new Date((v-25569)*86400000):new Date(v);}if(!d||isNaN(d.getTime()))return null;return{dia:d.getDate(),mes:d.getMonth()+1,ano:d.getFullYear(),dateObj:d};}
 function calcularSla16HorasUteis(a,f){if(!a||!f)return true;let d1=new Date(a),d2=new Date(f);if(isNaN(d1.getTime())||isNaN(d2.getTime()))return true;if(d1>=d2)return true;let min=0,cur=new Date(d1.getTime());while(cur<d2){const dia=cur.getDay();if(dia!==0&&dia!==6){const h=cur.getHours();if((h>=8&&h<12)||(h>=14&&h<18))min++;}cur.setMinutes(cur.getMinutes()+1);}return (min/60)<=16;}
-function cleanEntityName(n){if(!n)return "Inovit";if(n.includes(">"))return n.split(">")[1].trim();return n.trim();}
+function cleanEntityName(n){if(!n)return "Inovit";var s=String(n).trim();if(s.includes(">")){var p=s.split(">");return p[p.length-1].trim();}return s;}
 function escapeStr(s){if(!s)return "";return s.replace(/'/g,"\\'").replace(/"/g,'&quot;');}
 const SORT_REG={};
 function sortKey(v){if(v&&typeof v==='object'&&v.dia)return v.ano*10000+v.mes*100+v.dia;if(typeof v==='number')return v;const s=String(v==null?'':v).replace(/%/g,'').replace(',','.');const n=parseFloat(s);return isNaN(n)?String(v==null?'':v).toLowerCase():n;}
@@ -1383,13 +1627,13 @@ function processFileRows(rows){
     let rawTeam=row[teamCol]?String(row[teamCol]).trim():'';
     let teams=rawTeam?rawTeam.split('+').map(t=>t.trim()).filter(t=>t):['Central de Suporte'];
     techs.forEach(te=>teams.forEach(tm=>{
-globalData.push({id:ticketId,titulo:row[titleCol]||'Sem Título',entidade:row[entityCol]||'Inovit',dataAbertura:openParsed,dataSolucao:closeParsed,tipo:row[typeCol]||'Requisição',categoria:fullCat,servico:row[serviceCol]||'N/A',ofertaServico:row[offerCol]||'N/A',tecnico:te,equipe:tm,duracao:duracao,csat:csatVal,withinSLA:withinSLA,isBacklog:isBacklog,requerente:row[reqCol]?String(row[reqCol]).trim():'Usuário Anônimo',status:rawStatus});    }));
+globalData.push({id:ticketId,titulo:row[titleCol]||'Sem Título',entidade:cleanEntityName(row[entityCol]),dataAbertura:openParsed,dataSolucao:closeParsed,tipo:row[typeCol]||'Requisição',categoria:fullCat,servico:row[serviceCol]||'N/A',ofertaServico:row[offerCol]||'N/A',tecnico:te,equipe:tm,duracao:duracao,csat:csatVal,withinSLA:withinSLA,isBacklog:isBacklog,requerente:row[reqCol]?String(row[reqCol]).trim():'Usuário Anônimo',status:rawStatus});    }));
   });
 }
 function loadDataFromDrive(){
   showLoadingOverlay('CARREGANDO DADOS...');
   fetch(DRIVE_DOWNLOAD_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(csvText=>{
-    Papa.parse(csvText,{header:true,skipEmptyLines:true,complete:(res)=>{try{globalData=[];processFileRows(res.data);}catch(e){console.warn(e);}hideLoadingOverlay();showDashboard();},error:(e)=>{hideLoadingOverlay();alert('Erro ao processar CSV: '+e.message);}});
+    Papa.parse(csvText,{header:true,skipEmptyLines:true,complete:(res)=>{try{globalData=[];processFileRows(res.data);if(typeof detectarReaberturas==='function')detectarReaberturas();}catch(e){console.warn(e);}hideLoadingOverlay();showDashboard();},error:(e)=>{hideLoadingOverlay();alert('Erro ao processar CSV: '+e.message);}});
   }).catch(err=>{hideLoadingOverlay();showDashboard();alert('Não foi possível carregar a base do GitHub: '+err.message);});
 }
 function populateFilterDropdowns(){
@@ -1402,12 +1646,14 @@ function clearGlobalFilters(){
   if(minD&&maxD){const f=el('filter-from'),t=el('filter-to');if(f)f.value=new Date(minD).toISOString().split('T')[0];if(t)t.value=new Date(maxD).toISOString().split('T')[0];}
   const sc=el('select-chamado-client');if(sc)sc.value="Todos";
   const st=el('select-tecnicos-client');if(st)st.value="Todos";
+  const fm=el('filter-modalidade');if(fm)fm.value="Todos";
   applyFilters();
 }
 function applyFilters(){
   const fv=el('filter-from')?el('filter-from').value:'',tv=el('filter-to')?el('filter-to').value:'';
   const fD=fv?new Date(fv+'T00:00:00').getTime():null,tD=tv?new Date(tv+'T23:59:59').getTime():null;
-  currentFiltered=globalData.filter(d=>{const t=d.dataAbertura.dateObj.getTime();if(fD&&t<fD)return false;if(tD&&t>tD)return false;return true;});
+  const mv=el('filter-modalidade')?el('filter-modalidade').value:'Todos';
+  currentFiltered=globalData.filter(d=>{const t=d.dataAbertura.dateObj.getTime();if(fD&&t<fD)return false;if(tD&&t>tD)return false;if(mv&&mv!=='Todos'&&d.modalidade!==mv)return false;return true;});
   const fc=el('select-chamado-client')?el('select-chamado-client').value:'Todos';
   allTicketsData=(fc&&fc!=="Todos")?currentFiltered.filter(d=>d.entidade===fc):currentFiltered.slice();
   allTicketsCurrentPage=0;
@@ -1434,7 +1680,34 @@ function renderGlobalDashboard(){
   const totalCats=new Set(currentFiltered.map(d=>d.categoria)).size;
   const hpc={};currentFiltered.forEach(d=>{if(!hpc[d.id])hpc[d.id]=d.duracao||0;});
   const totalHoras=Object.values(hpc).reduce((a,b)=>a+b,0);
-  setText('kpi-sla-global',slaPct+'%');setText('kpi-clientes',totalClientes);setText('kpi-tickets',uniqueTickets);setText('kpi-acoes',totalAcoes);setText('kpi-dentro-sla',dentroSLA);setText('kpi-fora-sla',foraSLA);setText('kpi-backlog',backlogCount);setHTML('kpi-backlog-desc','Pendentes: '+pendCount+' | Novos: '+novosCount);setText('kpi-csat',csatArr.length);setHTML('kpi-csat-desc','Média CSAT: '+csatAvg);setText('kpi-tecnicos-count',totalTechs);setText('kpi-categorias-count',totalCats);
+  /* === NOVOS KPIs DE GOVERNANÇA === */
+  /* Encerrados no período (status Fechado/Encerrado/Solucionado) */
+  const encerrados=currentFiltered.filter(d=>d.isEncerrado===true).length;
+  /* FCR: resolvidos no N1 (sem escalonamento), encerrados e não reabertos */
+  const fcrBase=naoBacklog.length;
+  const fcrCount=currentFiltered.filter(d=>d.nivel==='N1'&&d.isEncerrado===true&&d.isReaberto!==true).length;
+  const fcrPct=fcrBase>0?((fcrCount/fcrBase)*100).toFixed(1):"0.0";
+  /* Taxa de Reabertura */
+  const reabCount=currentFiltered.filter(d=>d.isReaberto===true).length;
+  const reabPct=totalAcoes>0?((reabCount/totalAcoes)*100).toFixed(1):"0.0";
+  /* FRT (Tempo Médio 1ª Resposta): proxy = média de duração dos chamados N1 encerrados no mesmo dia */
+  const frtArr=currentFiltered.filter(d=>d.nivel==='N1'&&d.isEncerrado===true&&d.duracao>0&&d.dataSolucao&&d.dataSolucao.dateObj&&d.dataAbertura.dateObj&&((d.dataSolucao.dateObj.getTime()-d.dataAbertura.dateObj.getTime())<=86400000)).map(d=>d.duracao);
+  const frtMedio=frtArr.length>0?(frtArr.reduce((a,b)=>a+b,0)/frtArr.length).toFixed(2):"0.00";
+  /* Taxa de Escalonamento: chamados em N2/N3/OFICINA (transferidos do N1) */
+  const escCount=currentFiltered.filter(d=>d.isEscalonado===true).length;
+  const escPct=totalAcoes>0?((escCount/totalAcoes)*100).toFixed(1):"0.0";
+  /* Backlog por faixa de idade */
+  const now=Date.now();
+  const back48=currentFiltered.filter(d=>d.isBacklog&&d.dataAbertura.dateObj&&((now-d.dataAbertura.dateObj.getTime())<=48*3600000)).length;
+  const back3_7=currentFiltered.filter(d=>d.isBacklog&&d.dataAbertura.dateObj&&((now-d.dataAbertura.dateObj.getTime())>48*3600000)&&((now-d.dataAbertura.dateObj.getTime())<=7*86400000)).length;
+  const back7=currentFiltered.filter(d=>d.isBacklog&&d.dataAbertura.dateObj&&((now-d.dataAbertura.dateObj.getTime())>7*86400000)).length;
+  /* Taxa de resposta CSAT (adesão de avaliações) */
+  const csatRate=totalAcoes>0?((csatArr.length/totalAcoes)*100).toFixed(1):"0.0";
+  setText('kpi-sla-global',slaPct+'%');setText('kpi-clientes',totalClientes);setText('kpi-acoes',totalAcoes);setHTML('kpi-acoes-desc','Encerrados no período: <strong>'+encerrados+'</strong> ('+(totalAcoes>0?((encerrados/totalAcoes)*100).toFixed(0):0)+'%)');setText('kpi-dentro-sla',dentroSLA);setText('kpi-fora-sla',foraSLA);setText('kpi-backlog',backlogCount);setHTML('kpi-backlog-desc','&lt;48h: '+back48+' · 3-7d: '+back3_7+' · &gt;7d: '+back7);setText('kpi-csat',csatArr.length);setHTML('kpi-csat-desc','Média CSAT: '+csatAvg+' · Adesão: '+csatRate+'%');setText('kpi-tecnicos-count',totalTechs);setText('kpi-categorias-count',totalCats);
+  setText('kpi-fcr',fcrPct+'%');setHTML('kpi-fcr-desc',fcrCount+' de '+fcrBase+' resolvidos no N1');
+  setText('kpi-reabertura',reabPct+'%');setHTML('kpi-reabertura-desc','<strong>'+reabCount+'</strong> reabertos no período');
+  setText('kpi-frt',frtMedio+'h');setHTML('kpi-frt-desc','Média N1 mesmo-dia ('+frtArr.length+' amostras)');
+  setText('kpi-escalonamento',escPct+'%');setHTML('kpi-escalonamento-desc',escCount+' transferidos N1→N2/N3');
   const inc=currentFiltered.filter(d=>(d.tipo||'').toLowerCase().includes('incidente')).length;
   const req=currentFiltered.filter(d=>(d.tipo||'').toLowerCase().includes('requisi')).length;
   const prob=currentFiltered.filter(d=>(d.tipo||'').toLowerCase().includes('problema')).length;
@@ -1468,16 +1741,92 @@ function renderGlobalDashboard(){
   if(el('chart-mensal'))chartInstances.mensal=new Chart(el('chart-mensal'),{type:'line',data:{labels:keys.map(k=>{const p=k.split('-');return mesesN[+p[1]-1]+'/'+p[0];}),datasets:[{data:keys.map(k=>mensal[k]),borderColor:'#4B7BEC',backgroundColor:'rgba(75,123,236,0.1)',fill:true,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{display:false}}},plugins:[ChartDataLabels]});
   const csatDist={};currentFiltered.forEach(d=>{if(d.csat!==null)csatDist[d.csat]=(csatDist[d.csat]||0)+1;});
   if(el('chart-csat-dist'))chartInstances.csatDist=new Chart(el('chart-csat-dist'),{type:'bar',data:{labels:Object.keys(csatDist).sort().map(n=>'Nota '+n),datasets:[{data:Object.keys(csatDist).sort().map(k=>csatDist[k]),backgroundColor:['#DC3545','#FFC107','#FFC107','#28A745','#28A745'],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top'}}},plugins:[ChartDataLabels]});
+  if(typeof renderComparativoModalidade==='function')renderComparativoModalidade();
+  if(typeof renderSumarioExecutivo==='function')renderSumarioExecutivo();
+}
+/* Detecta reaberturas: mesmo cliente+título reaberto em janela <= 7 dias após solução anterior */
+function detectarReaberturas(){
+  if(!globalData||!globalData.length)return;
+  const GRUPO=7*86400000; /* janela de 7 dias */
+  const porChave={};
+  globalData.forEach(d=>{
+    const k=(d.entidade||'').toLowerCase().trim()+'||'+(d.titulo||'').toLowerCase().trim();
+    if(!porChave[k])porChave[k]=[];
+    porChave[k].push(d);
+  });
+  Object.keys(porChave).forEach(k=>{
+    const arr=porChave[k];
+    if(arr.length<2)return;
+    arr.sort((a,b)=>(a.dataAbertura.dateObj?a.dataAbertura.dateObj.getTime():0)-(b.dataAbertura.dateObj?b.dataAbertura.dateObj.getTime():0));
+    for(let i=1;i<arr.length;i++){
+      const prev=arr[i-1];
+      const curr=arr[i];
+      if(prev.dataSolucao&&prev.dataSolucao.dateObj&&curr.dataAbertura.dateObj){
+        const gap=curr.dataAbertura.dateObj.getTime()-prev.dataSolucao.dateObj.getTime();
+        if(gap>=0&&gap<=GRUPO){curr.isReaberto=true;}
+      }
+    }
+  });
+}
+/* Bloco comparativo Remoto vs Presencial + métricas de Visitas */
+function renderComparativoModalidade(){
+  /* Usa dados filtrados por período (ignora filtro de modalidade) para manter o sentido comparativo */
+  const fv=el('filter-from')?el('filter-from').value:'',tv=el('filter-to')?el('filter-to').value:'';
+  const fD=fv?new Date(fv+'T00:00:00').getTime():null,tD=tv?new Date(tv+'T23:59:59').getTime():null;
+  const base=globalData.filter(d=>{const t=d.dataAbertura.dateObj.getTime();if(fD&&t<fD)return false;if(tD&&t>tD)return false;return true;});
+  const remoto=base.filter(d=>d.modalidade==='Remoto');
+  const presencial=base.filter(d=>d.modalidade==='Presencial');
+  const totalMod=remoto.length+presencial.length;
+  const volR=totalMod>0?((remoto.length/totalMod)*100).toFixed(1):0;
+  const volP=totalMod>0?((presencial.length/totalMod)*100).toFixed(1):0;
+  const nbR=remoto.filter(d=>!d.isBacklog);
+  const nbP=presencial.filter(d=>!d.isBacklog);
+  const slaR=nbR.length>0?((nbR.filter(d=>d.withinSLA===true).length/nbR.length)*100).toFixed(1):0;
+  const slaP=nbP.length>0?((nbP.filter(d=>d.withinSLA===true).length/nbP.length)*100).toFixed(1):0;
+  /* Gráfico Volume */
+  if(el('chart-modalidade-volume')){
+    if(chartInstances.modVol){chartInstances.modVol.destroy();delete chartInstances.modVol;}
+    chartInstances.modVol=new Chart(el('chart-modalidade-volume'),{type:'doughnut',data:{labels:['Remoto ('+remoto.length+')','Presencial ('+presencial.length+')'],datasets:[{data:[remoto.length,presencial.length],backgroundColor:['#4B7BEC','#FF8C00']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},datalabels:{color:'#fff',font:{weight:'bold'},formatter:(v,ctx)=>{const t=ctx.dataset.data.reduce((a,b)=>a+b,0);return t>0?((v/t)*100).toFixed(1)+'%':'0%';}}}},plugins:[ChartDataLabels]});
+  }
+  /* Gráfico SLA */
+  if(el('chart-modalidade-sla')){
+    if(chartInstances.modSla){chartInstances.modSla.destroy();delete chartInstances.modSla;}
+    chartInstances.modSla=new Chart(el('chart-modalidade-sla'),{type:'bar',data:{labels:['Remoto','Presencial'],datasets:[{label:'SLA %',data:[parseFloat(slaR),parseFloat(slaP)],backgroundColor:['#4B7BEC','#FF8C00'],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',color:'#0b1e2e',font:{weight:'bold'},formatter:v=>v.toFixed(1)+'%'}},scales:{y:{min:0,max:100}}},plugins:[ChartDataLabels]});
+  }
+  /* Métricas de Visitas (presencial) */
+  const visitas=getVisitas();
+  const vf=visitas.filter(v=>{const t=new Date(v.data).getTime();if(fD&&t<fD)return false;if(tD&&t>tD)return false;return true;});
+  const vfReal=vf.filter(v=>v.status==='Realizada');
+  const deslocs=vfReal.map(v=>parseFloat(v.desloc||0)).filter(x=>x>0);
+  const atends=vfReal.map(v=>parseFloat(v.atend||0)).filter(x=>x>0);
+  const tecSet=new Set(vfReal.map(v=>v.tecnico||v.participantes||'').filter(x=>x));
+  const visPorTec=tecSet.size>0?(vfReal.length/tecSet.size).toFixed(1):0;
+  const clientesVisita=new Set(vfReal.map(v=>v.cliente)).size;
+  const fmtMin=m=>{const v=parseFloat(m||0);if(!v)return'—';if(v>=60)return(v/60).toFixed(1)+'h';return v.toFixed(0)+'min';};
+  setHTML('kpi-visita-desloc',deslocs.length>0?fmtMin(deslocs.reduce((a,b)=>a+b,0)/deslocs.length):'—');
+  setHTML('kpi-visita-atend',atends.length>0?fmtMin(atends.reduce((a,b)=>a+b,0)/atends.length):'—');
+  setText('kpi-visita-por-tec',visPorTec);
+  setText('kpi-visita-clientes',clientesVisita);
 }
 function renderClienteDashboard(){
   const grid=el('grid-clientes-cards');if(!grid)return;grid.innerHTML='';
-  const map={};currentFiltered.forEach(d=>{if(!map[d.entidade])map[d.entidade]={vol:0,dentro:0,backlog:0,pend:0,novos:0,horas:0};const m=map[d.entidade];m.vol++;if(d.withinSLA)m.dentro++;if(d.isBacklog)m.backlog++;if(d.status&&d.status.toLowerCase().includes('pendente'))m.pend++;if(d.status&&d.status.toLowerCase().includes('novo'))m.novos++;m.horas+=d.duracao||0;});
+  const map={};currentFiltered.forEach(d=>{if(!map[d.entidade])map[d.entidade]={vol:0,dentro:0,backlog:0,pend:0,novos:0,horas:0,cs:0,cc:0};const m=map[d.entidade];m.vol++;if(d.withinSLA)m.dentro++;if(d.isBacklog)m.backlog++;if(d.status&&d.status.toLowerCase().includes('pendente'))m.pend++;if(d.status&&d.status.toLowerCase().includes('novo'))m.novos++;m.horas+=d.duracao||0;if(d.csat!==null){m.cs+=d.csat;m.cc++;}});
   Object.keys(map).sort((a,b)=>map[b].vol-map[a].vol).forEach(c=>{
     const m=map[c];const considered=m.vol-m.backlog;const pct=considered>0?((m.dentro/considered)*100).toFixed(1):"100.0";
+    /* === Saúde do Contrato (score integrado no card) === */
+    const slaNum=considered>0?(m.dentro/considered*100):100;
+    const csatAvg=m.cc>0?(m.cs/m.cc):5;
+    const backlogRatio=m.vol>0?(m.backlog/m.vol*100):0;
+    const score=(slaNum*0.4)+(csatAvg/5*100*0.3)+((100-backlogRatio)*0.3);
+    let risco='healthy',riscoLabel='✅ Saudável',riscoColor='var(--success)';
+    if(score<60){risco='critical';riscoLabel='🔴 Crítico';riscoColor='var(--danger)';}
+    else if(score<75){risco='attention';riscoLabel='⚠️ Atenção';riscoColor='var(--warn)';}
     const card=document.createElement('div');card.className='client-summary-card';card.setAttribute('onclick',"openClientUniversalModal('"+escapeStr(c)+"','cliente')");
-    card.innerHTML='<div class="client-card-title">'+cleanEntityName(c)+'</div><div class="client-metric-row"><span class="lbl">Volume:</span><span class="val">'+m.vol+'</span></div><div class="client-metric-row"><span class="lbl">SLA:</span><span class="val" style="color:'+(pct>=85?'var(--success)':'var(--warn)')+'">'+pct+'%</span></div><div class="client-metric-row"><span class="lbl">Backlog/Pend/Novos:</span><span class="val">'+m.backlog+' / '+m.pend+' / '+m.novos+'</span></div><div class="client-metric-row"><span class="lbl">Horas:</span><span class="val">'+m.horas.toFixed(1)+'h</span></div><div style="margin-top:8px; font-size:11px; font-family:\'JetBrains Mono\'; text-align:right; color:var(--blue-primary);">VER DETALHES →</div>';
+    card.innerHTML='<div class="client-card-title">'+cleanEntityName(c)+'</div><div class="client-metric-row"><span class="lbl">Volume:</span><span class="val">'+m.vol+'</span></div><div class="client-metric-row"><span class="lbl">SLA:</span><span class="val" style="color:'+(pct>=85?'var(--success)':'var(--warn)')+'">'+pct+'%</span></div><div class="client-metric-row"><span class="lbl">Backlog/Pend/Novos:</span><span class="val">'+m.backlog+' / '+m.pend+' / '+m.novos+'</span></div><div class="client-metric-row"><span class="lbl">Horas:</span><span class="val">'+m.horas.toFixed(1)+'h</span></div><div class="client-metric-row" style="border-top:1px dashed var(--border-color);padding-top:8px;margin-top:4px;"><span class="lbl">🩺 Saúde do Contrato:</span><span class="val" style="color:'+riscoColor+';font-weight:700;">'+score.toFixed(0)+' · '+riscoLabel+'</span></div><div style="margin-top:8px; font-size:11px; font-family:\'JetBrains Mono\'; text-align:right; color:var(--blue-primary);">VER DETALHES →</div>';
     grid.appendChild(card);
   });
+  /* Saúde integrada nos cards — esconder seção separada de health-cards */
+  const hs=el('health-section-wrap');if(hs)hs.style.display='none';
 }
 function renderTopCategoriesBody(){
   const tbody=document.querySelector('#table-top-categories tbody');if(!tbody)return;tbody.innerHTML='';
@@ -1530,8 +1879,9 @@ const nivelLabel=attInfo?attInfo.nivel:'N1';
 card.innerHTML='<div class="client-card-title">👨‍💻 '+t+'</div><div class="client-metric-row"><span class="lbl">Equipe:</span><span class="val" style="color:var(--blue-primary);">'+equipeLabel+'</span></div><div class="client-metric-row"><span class="lbl">Nível:</span><span class="val">'+nivelLabel+'</span></div><div class="client-metric-row"><span class="lbl">Chamados:</span><span class="val">'+m.vol+'</span></div><div class="client-metric-row"><span class="lbl">SLA:</span><span class="val" style="color:'+(sla>=85?'var(--success)':'var(--warn)')+'">'+sla+'%</span></div><div class="client-metric-row"><span class="lbl">Clientes:</span><span class="val">'+m.cli.size+'</span></div><div class="client-metric-row"><span class="lbl">Horas:</span><span class="val">'+m.horas.toFixed(1)+'h</span></div><div class="client-metric-row"><span class="lbl">Média CSAT:</span><span class="val" style="color:var(--purple);">⭐ '+(m.cc>0?(m.cs/m.cc).toFixed(2):'N/A')+'</span></div>';
 grid.appendChild(card);
 });
-/* Renderiza a barra de equipes com botões Todas/Destaques */
-if(typeof renderBotoesEquipe === 'function') renderBotoesEquipe();
+  /* Renderiza a barra de equipes com botões Todas/Destaques */
+  if(typeof renderBotoesEquipe === 'function') renderBotoesEquipe();
+  if(typeof renderCapacidadeEquipe === 'function') renderCapacidadeEquipe();
 }
 function renderBacklogDashboard(){
 const grid=el('grid-backlog-summary-cards');if(!grid)return;grid.innerHTML='';
@@ -1725,7 +2075,7 @@ function openGlobalDrilldown(type){
   else if(type==='acoes'){openTicketList('📌 Chamados Totais',currentFiltered,['id','entidade','titulo','dataAbertura','sla']);}
   else if(type==='dentro-sla'){openTicketList('✅ Dentro do SLA',currentFiltered.filter(d=>d.withinSLA===true&&!d.isBacklog),['id','entidade','titulo','dataAbertura','dataSolucao','sla']);}
   else if(type==='fora-sla'){openTicketList('❌ Fora do SLA',currentFiltered.filter(d=>!d.isBacklog&&d.withinSLA!==true),['id','entidade','titulo','dataAbertura','dataSolucao','sla']);}
-  else if(type==='backlog'){openTicketList('⏳ Backlog Ativo',currentFiltered.filter(d=>d.isBacklog),['id','entidade','titulo','dataAbertura','status']);}
+  else if(type==='backlog'){openTicketList('⏳ Backlog Ativo',currentFiltered.filter(d=>d.isBacklog),['id','entidade','titulo','dataAbertura','status']);}else if(type==='reabertos'){openTicketList('🔄 Reaberturas',currentFiltered.filter(d=>d.isReaberto===true),['id','entidade','titulo','dataAbertura','dataSolucao','sla']);}
   else if(type==='csat'){openTicketList('⭐ Chamados Avaliados',currentFiltered.filter(d=>d.csat!==null),['id','entidade','titulo','dataAbertura','tecnico','csat','sla']);}
   else if(type==='tecnicos'){const ts=[...new Set(currentFiltered.filter(d=>d.tecnico!=='').map(d=>d.tecnico))];openTicketList('👨‍ Técnicos',ts.map(t=>{const r=currentFiltered.filter(d=>d.tecnico===t);return{id:t,tecnico:t,total:r.length};}).sort((a,b)=>b.total-a.total),['tecnico','total'],true,r=>"openTechnicianDetail('"+escapeStr(r.id)+"')");}
   else if(type==='tipo'){const m={};currentFiltered.forEach(d=>{m[d.tipo||'Outros']=(m[d.tipo||'Outros']||0)+1;});openTicketList('📊 Distribuição de Tipo',Object.keys(m).map(k=>({label:k,value:m[k]})),['label','value'],false);}
@@ -1831,6 +2181,33 @@ function converterCanvasParaImagem(container){
   };
 }
 
+/* Corrige texto com gradiente (background-clip:text) para cor sólida antes da captura.
+   html2canvas NÃO suporta background-clip:text — renderiza o gradiente como retângulo
+   sólido (tarja azul) em vez de clipar ao formato do texto. Esta função detecta
+   elementos com background-clip:text + texto transparente e os converte para cor
+   sólida legível, preservando a identidade visual azul da marca. */
+function fixGradientTextForCapture(root){
+  const orig=[];
+  root.querySelectorAll('*').forEach(n=>{
+    const cs=window.getComputedStyle(n);
+    const clip=cs.webkitBackgroundClip||cs.backgroundClip||'';
+    const fill=cs.webkitTextFillColor||'';
+    /* Detectar: background-clip:text E texto transparente (fill ou color) */
+    const hasClipText=(clip==='text');
+    const hasTransparentText=(fill==='transparent'||fill==='rgba(0, 0, 0, 0)'||cs.color==='transparent'||cs.color==='rgba(0, 0, 0, 0)');
+    if(hasClipText&&hasTransparentText){
+      orig.push({el:n,bg:n.style.background,wbc:n.style.webkitBackgroundClip,bc:n.style.backgroundClip,wtfc:n.style.webkitTextFillColor,c:n.style.color});
+      /* Cor sólida azul-escuro (#3B5998 = var(--blue-dark)) — legível e mantém identidade azul */
+      n.style.background='none';
+      n.style.webkitBackgroundClip='border-box';
+      n.style.backgroundClip='border-box';
+      n.style.webkitTextFillColor='#3B5998';
+      n.style.color='#3B5998';
+    }
+  });
+  return function(){orig.forEach(o=>{o.el.style.background=o.bg;o.el.style.webkitBackgroundClip=o.wbc;o.el.style.backgroundClip=o.bc;o.el.style.webkitTextFillColor=o.wtfc;o.el.style.color=o.c;});};
+}
+
 function exportPanelToJPG(id,label){
   const elm=el(id);if(!elm)return;showLoadingOverlay('GERANDO JPG...');
   carregarLogoDataUrl().then(()=>{
@@ -1847,6 +2224,355 @@ function exportPanelToJPG(id,label){
       const a=document.createElement('a');a.download='INOVIT_'+label+'.jpg';a.href=cv.toDataURL('image/jpeg',0.95);a.click();hideLoadingOverlay();
     }).catch(e=>{r();restoreCanvas();if(h)h.remove();hiddenBtns.forEach(b=>{b.el.style.display=b.display;});hideLoadingOverlay();alert('Erro JPG: '+e.message);});
   });
+}
+/* ============ CEO WEEKLY REPORT: PRINT PDF + ANALYTICS ============ */
+/* PDF baseado em impressão nativa — páginas reais com texto selecionável, tela cheia */
+function exportToPrintPDF(id,label){
+  try{
+  const elm=el(id);if(!elm){alert('Elemento não encontrado: '+id);return;}
+  showLoadingOverlay('GERANDO PDF...');
+
+  carregarLogoDataUrl().then(async()=>{
+    let container=elm;
+    const mc=elm.querySelector(':scope > .modal-container');
+    if(mc)container=mc;
+    if(elm.classList&&elm.classList.contains('modal-container'))container=elm;
+
+    /* === Preparar elemento para captura (preservando visual) === */
+    /* 1. Expandir todas as seções colapsáveis */
+    container.querySelectorAll('.cat-group,.collapsible-section').forEach(g=>g.style.display='');
+
+    /* 2. Adicionar cabeçalho com período + logo */
+    const header=addPeriodHeaderToExport(container);
+
+    /* 3. Esconder botões de ação */
+    const hiddenBtns=[];
+    container.querySelectorAll('.panel-actions,.modal-close,.btn-secondary,.btn-primary,.search-bar-container').forEach(b=>{
+      hiddenBtns.push({el:b,d:b.style.display});b.style.display='none';
+    });
+
+    /* 4. Expandir containers com scroll (para capturar TODO o conteúdo) */
+    const scrollEls=container.querySelectorAll('[style*="overflow"],[style*="max-height"],.modern-table-container');
+    const origScroll=[];
+    scrollEls.forEach(s=>{
+      const cs=window.getComputedStyle(s);
+      if(cs.overflow==='auto'||cs.overflowY==='auto'||cs.overflow==='scroll'||cs.overflowY==='scroll'||(cs.maxHeight&&cs.maxHeight!=='none')){
+        origScroll.push({el:s,oh:s.style.overflow,oy:s.style.overflowY,mh:s.style.maxHeight,h:s.style.height});
+        s.style.overflow='visible';s.style.overflowY='visible';s.style.maxHeight='none';s.style.height='auto';
+      }
+    });
+
+    /* 5. Converter canvas (gráficos Chart.js) em imagens */
+    const restoreCanvas=converterCanvasParaImagem(container);
+    /* Corrigir texto com gradiente (background-clip:text) → cor sólida
+       html2canvas não suporta background-clip:text e renderiza como tarja azul sólida */
+    const restoreGradText=fixGradientTextForCapture(container);
+    /* NÃO usar replaceGradientsWithSolidColor — preserva cores e gradientes dos cards */
+    /* NÃO remover max-width — preserva o layout original do grid */
+
+    /* Aguardar renderização completa */
+    await new Promise(r=>setTimeout(r,300));
+
+    /* === Capturar elemento inteiro como única imagem (preserva 100% do visual) === */
+    const cv=await html2canvas(container,{
+      backgroundColor:'#ffffff',
+      scale:2,
+      windowWidth:container.scrollWidth,
+      windowHeight:container.scrollHeight,
+      useCORS:true,
+      logging:false,
+      imageTimeout:0
+    });
+
+    /* Restaurar estado original imediatamente */
+    restoreCanvas();
+    restoreGradText();
+    if(header)header.remove();
+    hiddenBtns.forEach(b=>b.el.style.display=b.d);
+    origScroll.forEach(s=>{s.el.style.overflow=s.oh;s.el.style.overflowY=s.oy;s.el.style.maxHeight=s.mh;s.el.style.height=s.h;});
+
+    /* === Construir PDF com quebras inteligentes (detecção de linhas em branco) === */
+    const jsPDF=window.jspdf.jsPDF;
+    const pdf=new jsPDF('p','mm','a4');
+    const pageW=210,pageH=297,margin=5;
+    const contentW=pageW-margin*2;
+    const contentH=pageH-margin*2;
+
+    const W=cv.width,H=cv.height;
+    const pxPerMm=W/contentW;
+    const pageHpx=Math.round(contentH*pxPerMm);
+
+    /* === Detecção de linhas em branco (gaps entre seções) === */
+    /* Escaneia a imagem em faixas verticais para encontrar linhas que são majoritariamente brancas.
+       Essas linhas indicam espaços naturais entre seções — pontos ideais para quebra de página. */
+    const ctx=cv.getContext('2d');
+    const gapRows=[];
+    const stripH=400;
+    for(let sy=0;sy<H;sy+=stripH){
+      const sh=Math.min(stripH,H-sy);
+      let strip;
+      try{strip=ctx.getImageData(0,sy,W,sh).data;}catch(e){continue;}
+      for(let y=0;y<sh;y+=2){
+        const absY=sy+y;
+        let white=0,count=0;
+        const yOff=y*W*4;
+        for(let x=0;x<W;x+=4){
+          const idx=yOff+x*4;
+          if(strip[idx]>238&&strip[idx+1]>238&&strip[idx+2]>238)white++;
+          count++;
+        }
+        if(count>0&&white/count>0.94)gapRows.push(absY);
+      }
+    }
+
+    /* === Calcular pontos de quebra usando as linhas em branco === */
+    const breakPoints=[0];
+    let curY=0;
+    const minPagePx=Math.round(pageHpx*0.65); /* página deve ter no mínimo 65% de altura */
+    const searchRange=Math.round(pageHpx*0.20); /* buscar gap ±20% da altura da página */
+
+    while(curY<H-minPagePx){
+      const targetY=curY+pageHpx;
+      /* Procurar linha em branco mais próxima do alvo (dentro do searchRange) */
+      let bestGap=null;
+      let bestDist=Infinity;
+      for(let i=0;i<gapRows.length;i++){
+        const g=gapRows[i];
+        if(g<=curY+minPagePx)continue; /* gap deve ser após o mínimo da página */
+        if(g>=curY+pageHpx+searchRange)break; /* gap além do alcance de busca */
+        const dist=Math.abs(g-targetY);
+        if(dist<bestDist){bestDist=dist;bestGap=g;}
+      }
+      const nextY=bestGap!==null?bestGap:Math.min(targetY,H);
+      breakPoints.push(nextY);
+      curY=nextY;
+    }
+    if(breakPoints[breakPoints.length-1]<H)breakPoints.push(H);
+
+    /* === Adicionar cada fatia como uma página A4 === */
+    for(let i=0;i<breakPoints.length-1;i++){
+      const startY=breakPoints[i];
+      const endY=breakPoints[i+1];
+      const sliceH=endY-startY;
+      if(sliceH<=5)continue;
+
+      /* Criar canvas temporário para a fatia */
+      const sliceCanvas=document.createElement('canvas');
+      sliceCanvas.width=W;
+      sliceCanvas.height=sliceH;
+      const sCtx=sliceCanvas.getContext('2d');
+      sCtx.fillStyle='#ffffff';
+      sCtx.fillRect(0,0,W,sliceH);
+      sCtx.drawImage(cv,0,startY,W,sliceH,0,0,W,sliceH);
+
+      const sliceData=sliceCanvas.toDataURL('image/jpeg',0.92);
+      const sliceHmm=sliceH/pxPerMm;
+
+      if(i>0)pdf.addPage();
+      pdf.addImage(sliceData,'JPEG',margin,margin,contentW,sliceHmm);
+    }
+
+    hideLoadingOverlay();
+
+    /* Abrir PDF em nova guia via blob URL */
+    try{
+      const blob=pdf.output('blob');
+      const url=URL.createObjectURL(blob);
+      const win=window.open(url,'_blank');
+      if(!win){pdf.save('INOVIT_'+label+'.pdf');setTimeout(()=>URL.revokeObjectURL(url),10000);}
+      else{setTimeout(()=>URL.revokeObjectURL(url),60000);}
+    }catch(e2){pdf.save('INOVIT_'+label+'.pdf');}
+  }).catch(err=>{
+    hideLoadingOverlay();
+    console.error('exportToPrintPDF error:',err);
+    alert('Erro ao gerar PDF: '+err.message);
+  });
+  }catch(e){console.warn('exportToPrintPDF',e);alert('Erro ao gerar PDF: '+e.message);hideLoadingOverlay();}
+}
+
+/* === ANÁLISE DE CAPACIDADE DA EQUIPE (base 6 meses) === */
+function renderCapacidadeEquipe(){
+  try{
+  const sec=el('capacity-section');if(!sec)return;
+  const grid=el('capacity-grid');const verdict=el('capacity-verdict');if(!grid||!verdict)return;
+  const now=Date.now();const sixMonthsAgo=now-180*86400000;
+  const base=globalData.filter(d=>d.dataAbertura&&d.dataAbertura.dateObj&&d.dataAbertura.dateObj.getTime()>=sixMonthsAgo);
+  if(!base.length){sec.style.display='none';return;}
+  sec.style.display='block';
+  const techSet=new Set(base.filter(d=>d.tecnico&&d.tecnico.trim()).map(d=>d.tecnico));
+  const numTechs=techSet.size;
+  const totalTickets=base.length;
+  const totalHoras=base.reduce((s,d)=>s+(d.duracao||0),0);
+  const uniqueClientes=new Set(base.map(d=>d.entidade)).size;
+  const meses=6;
+  const avgTicketsTechMes=numTechs>0?(totalTickets/(numTechs*meses)):0;
+  const avgHorasTechMes=numTechs>0?(totalHoras/(numTechs*meses)):0;
+  const HORAS_DISPONIVEIS_MES=160;
+  const utilizacao=avgHorasTechMes>0?((avgHorasTechMes/HORAS_DISPONIVEIS_MES)*100):0;
+  const capacidadeOciosa=(HORAS_DISPONIVEIS_MES-avgHorasTechMes)*numTechs*meses;
+  const avgHorasTicket=totalTickets>0?(totalHoras/totalTickets):0;
+  const ticketsAdicionais=avgHorasTicket>0?Math.floor(capacidadeOciosa/avgHorasTicket):0;
+  const avgTicketsClienteMes=uniqueClientes>0?(totalTickets/(uniqueClientes*meses)):0;
+  const clientesAdicionais=avgTicketsClienteMes>0?Math.floor(ticketsAdicionais/avgTicketsClienteMes):0;
+  const fmt1=v=>v.toFixed(1);
+  const cards=[
+    {lbl:'Técnicos Ativos',val:numTechs,desc:'No período de 6 meses'},
+    {lbl:'Chamados (6 meses)',val:totalTickets,desc:fmt1(avgTicketsTechMes)+'/técnico/mês'},
+    {lbl:'Horas Trabalhadas',val:fmt1(totalHoras)+'h',desc:fmt1(avgHorasTechMes)+'h/técnico/mês'},
+    {lbl:'Taxa de Utilização',val:utilizacao.toFixed(0)+'%',desc:'Meta saudável: 70-85%'},
+    {lbl:'Capacidade Ociosa',val:fmt1(capacidadeOciosa)+'h',desc:'Disponível para expansão'},
+    {lbl:'Chamados Adicionais',val:ticketsAdicionais,desc:'Capacidade de absorver'},
+    {lbl:'Clientes Adicionais',val:clientesAdicionais,desc:'Potencial de expansão'},
+    {lbl:'Clientes Atuais',val:uniqueClientes,desc:fmt1(avgTicketsClienteMes)+' tickets/cliente/mês'}
+  ];
+  grid.innerHTML=cards.map(c=>'<div class="capacity-card"><div class="capacity-card-lbl">'+c.lbl+'</div><div class="capacity-card-val">'+c.val+'</div><div class="capacity-card-desc">'+c.desc+'</div></div>').join('');
+  let cls='ok',msg='';
+  if(utilizacao<50){
+    cls='ok';
+    msg='<strong>✅ Capacidade Subutilizada</strong> — Utilização de '+utilizacao.toFixed(0)+'%. A equipe tem folga significativa ('+fmt1(capacidadeOciosa)+'h ociosas) e pode absorver aproximadamente <strong>'+clientesAdicionais+' clientes adicionais</strong> sem contratação. Recomendação: acelerar prospecção comercial.';
+  }else if(utilizacao<=85){
+    cls='ok';
+    msg='<strong>✅ Operação Saudável</strong> — Utilização de '+utilizacao.toFixed(0)+'% (zona ideal 70-85%). Capacidade ociosa de '+fmt1(capacidadeOciosa)+'h permite absorver ~<strong>'+clientesAdicionais+' clientes adicionais</strong> mantendo SLA. Recomendação: crescimento controlado, monitorar semanalmente.';
+  }else if(utilizacao<=100){
+    cls='warn';
+    msg='<strong>⚠️ Operação no Limite</strong> — Utilização de '+utilizacao.toFixed(0)+'%. Folga mínima ('+fmt1(capacidadeOciosa)+'h). Risco de degradação do SLA com crescimento. Recomendação: não adicionar clientes sem reforço de equipe ou otimização de processos.';
+  }else{
+    cls='crit';
+    msg='<strong>🔴 Sobrecarga Crítica</strong> — Utilização de '+utilizacao.toFixed(0)+'% (acima de 100%). A equipe está além da capacidade teórica. Recomendação imediata: contratar '+Math.ceil((avgHorasTechMes-HORAS_DISPONIVEIS_MES)*numTechs/160)+' técnico(s) ou redistribuir carga. Risco alto de burnout e perda de SLA.';
+  }
+  verdict.className='capacity-verdict '+cls;
+  verdict.innerHTML=msg+'<div style="margin-top:8px;font-size:11px;color:var(--text-muted);">Premissas: '+HORAS_DISPONIVEIS_MES+'h disponíveis/técnico/mês (8h × 20 dias úteis). Análise sobre '+totalTickets+' chamados de '+uniqueClientes+' clientes nos últimos 6 meses.</div>';
+  }catch(e){console.warn('renderCapacidadeEquipe',e);}
+}
+/* === ANÁLISE DE RISCO CSAT (avaliadores com notas baixas recorrentes) === */
+function openCsatRiskAnalysis(){
+  try{
+  const avaliados=currentFiltered.filter(d=>d.csat!==null);
+  const content=el('csat-risk-content');if(!content)return;
+  if(!avaliados.length){content.innerHTML='<p style="padding:20px;color:var(--text-muted);">Nenhuma avaliação CSAT no período filtrado.</p>';const m=el('modal-csat-risk');if(m)m.style.display='block';document.body.style.overflow='hidden';return;}
+  const porReq={};
+  avaliados.forEach(d=>{const k=d.requerente||'Anônimo';if(!porReq[k])porReq[k]={notas:[],clientes:new Set()};porReq[k].notas.push(d.csat);porReq[k].clientes.add(d.entidade);});
+  const arr=Object.keys(porReq).map(k=>{
+    const n=porReq[k].notas;
+    const media=n.reduce((a,b)=>a+b,0)/n.length;
+    const baixas=n.filter(x=>x<=2).length;
+    let risco='low';
+    if(media<3&&n.length>=5)risco='high';
+    else if(media<3.5&&n.length>=3)risco='medium';
+    return {req:k,count:n.length,media:media,min:Math.min(...n),baixas:baixas,pctBaixas:((baixas/n.length)*100),clientes:porReq[k].clientes.size,risco:risco};
+  });
+  arr.sort((a,b)=>{const ord={high:0,medium:1,low:2};if(ord[a.risco]!==ord[b.risco])return ord[a.risco]-ord[b.risco];return a.media-b.media;});
+  const highCount=arr.filter(a=>a.risco==='high').length;
+  const medCount=arr.filter(a=>a.risco==='medium').length;
+  const csatGeral=avaliados.reduce((a,d)=>a+d.csat,0)/avaliados.length;
+  const riskLabel={high:'ALTO',medium:'MÉDIO',low:'BAIXO'};
+  content.innerHTML='<div class="risk-summary-grid">'+
+    '<div class="kpi-card"><div class="kpi-icon">⭐</div><div class="kpi-lbl">CSAT Geral</div><div class="kpi-val">'+csatGeral.toFixed(2)+'</div><div class="kpi-desc">Média do período</div></div>'+
+    '<div class="kpi-card"><div class="kpi-icon">👥</div><div class="kpi-lbl">Avaliadores</div><div class="kpi-val">'+arr.length+'</div><div class="kpi-desc">Requerentes distintos</div></div>'+
+    '<div class="kpi-card"><div class="kpi-icon">🔴</div><div class="kpi-lbl">Risco Alto</div><div class="kpi-val" style="color:var(--danger);">'+highCount+'</div><div class="kpi-desc">Média &lt;3, ≥5 avaliações</div></div>'+
+    '<div class="kpi-card"><div class="kpi-icon">🟡</div><div class="kpi-lbl">Risco Médio</div><div class="kpi-val" style="color:var(--warn);">'+medCount+'</div><div class="kpi-desc">Média &lt;3.5, ≥3 avaliações</div></div>'+
+    '</div>'+
+    (highCount>0?'<div class="capacity-verdict warn" style="margin-bottom:16px;"><strong>⚠️ Atenção:</strong> '+highCount+' avaliador(es) com risco alto de insatisfação recorrente. Investigar causas (qualidade do atendimento vs. expectativa do cliente). Avaliadores críticos: '+arr.filter(a=>a.risco==='high').map(a=>a.req+' ('+a.media.toFixed(1)+')').join(', ')+'.</div>':'<div class="capacity-verdict ok" style="margin-bottom:16px;"><strong>✅</strong> Nenhum avaliador com risco alto de insatisfação recorrente no período.</div>')+
+    '<div class="modern-table-container"><table class="modern-table"><thead><tr><th>Avaliador</th><th>Avaliações</th><th>Média</th><th>Mínima</th><th>% Baixas (≤2)</th><th>Clientes</th><th>Risco</th></tr></thead><tbody>'+
+    arr.map(a=>'<tr><td style="font-weight:600;">'+a.req+'</td><td>'+a.count+'</td><td style="font-weight:700;color:'+(a.media>=4?'var(--success)':a.media>=3?'var(--warn)':'var(--danger)')+';">'+a.media.toFixed(2)+'</td><td>'+a.min.toFixed(1)+'</td><td>'+(a.pctBaixas>0?'<span style="color:var(--danger);font-weight:600;">'+a.pctBaixas.toFixed(0)+'%</span>':'0%')+'</td><td>'+a.clientes+'</td><td><span class="risk-badge '+a.risco+'">'+riskLabel[a.risco]+'</span></td></tr>').join('')+
+    '</tbody></table></div><div style="margin-top:16px;text-align:center;"><button class="btn-secondary" onclick="closeModal(\'modal-csat-risk\');openGlobalDrilldown(\'csat\')">📋 Ver todos os '+avaliados.length+' chamados avaliados</button></div>';
+  const m=el('modal-csat-risk');if(m)m.style.display='block';
+  document.body.style.overflow='hidden';
+  }catch(e){console.warn('openCsatRiskAnalysis',e);alert('Erro ao abrir análise CSAT: '+e.message);}
+}
+/* === SUMÁRIO EXECUTIVO (WoW + alertas) === */
+function renderSumarioExecutivo(){
+  try{
+  const container=el('exec-summary-container');if(!container)return;
+  if(!currentFiltered.length){container.style.display='none';return;}
+  container.style.display='block';
+  const lbl=el('exec-period-label');if(lbl)lbl.textContent=getPeriodLabel();
+  const fv=el('filter-from')?el('filter-from').value:'',tv=el('filter-to')?el('filter-to').value:'';
+  const fD=fv?new Date(fv+'T00:00:00').getTime():null,tD=tv?new Date(tv+'T23:59:59').getTime():null;
+  let prevFD=null,prevTD=null;
+  if(fD&&tD){const dur=tD-fD;prevTD=fD-1;prevFD=prevTD-dur;}
+  const atual=currentFiltered;
+  const anterior=globalData.filter(d=>{if(!d.dataAbertura||!d.dataAbertura.dateObj)return false;const t=d.dataAbertura.dateObj.getTime();if(prevFD&&t<prevFD)return false;if(prevTD&&t>prevTD)return false;return true;});
+  const calcMetrics=(data)=>{
+    const nb=data.filter(d=>!d.isBacklog);
+    const dentro=nb.filter(d=>d.withinSLA===true).length;
+    const sla=nb.length>0?(dentro/nb.length*100):0;
+    const csat=data.filter(d=>d.csat!==null);
+    const csatAvg=csat.length>0?(csat.reduce((a,d)=>a+d.csat,0)/csat.length):0;
+    const backlog=data.filter(d=>d.isBacklog).length;
+    const reab=data.filter(d=>d.isReaberto===true).length;
+    return {total:data.length,sla:sla,csatAvg:csatAvg,backlog:backlog,reab:reab,avaliados:csat.length};
+  };
+  const mAtual=calcMetrics(atual);const mAnt=calcMetrics(anterior);
+  const wow=(at,ant)=>{if(!ant||ant===0)return {txt:'—',cls:'neutral'};const d=((at-ant)/ant*100);if(Math.abs(d)<0.1)return {txt:'≈ 0%',cls:'neutral'};return {txt:(d>0?'▲ +':'▼ ')+d.toFixed(1)+'%',cls:d>0?'up':'down'};};
+  const wowInv=(at,ant)=>{if(!ant||ant===0)return {txt:'—',cls:'neutral'};const d=((at-ant)/ant*100);if(Math.abs(d)<0.1)return {txt:'≈ 0%',cls:'neutral'};return {txt:(d>0?'▲ +':'▼ ')+d.toFixed(1)+'%',cls:d<0?'up':'down'};};
+  const wSla=wow(mAtual.sla,mAnt.sla),wCsat=wow(mAtual.csatAvg,mAnt.csatAvg),wBack=wowInv(mAtual.backlog,mAnt.backlog),wReab=wowInv(mAtual.reab,mAnt.reab),wVol=wow(mAtual.total,mAnt.total);
+  const status=(val,target,dir)=>{if(dir==='up')return val>=target?'green':val>=target*0.9?'yellow':'red';return val<=target?'green':val<=target*1.2?'yellow':'red';};
+  const cards=[
+    {lbl:'SLA Global',val:mAtual.sla.toFixed(1)+'%',wow:wSla,cls:status(mAtual.sla,85,'up'),drill:'sla'},
+    {lbl:'Volume',val:mAtual.total,wow:wVol,cls:'green',drill:'acoes'},
+    {lbl:'CSAT Médio',val:mAtual.csatAvg.toFixed(2),wow:wCsat,cls:status(mAtual.csatAvg,4.5,'up'),drill:'csat'},
+    {lbl:'Backlog',val:mAtual.backlog,wow:wBack,cls:status(mAtual.backlog,50,'down'),drill:'backlog'},
+    {lbl:'Reaberturas',val:mAtual.reab,wow:wReab,cls:status(mAtual.reab,100,'down'),drill:'reabertos'},
+    {lbl:'Avaliados',val:mAtual.avaliados,wow:wow(mAtual.avaliados,mAnt.avaliados),cls:'green',drill:'csat'}
+  ];
+  el('exec-grid').innerHTML=cards.map(c=>'<div class="exec-card '+c.cls+'" onclick="openGlobalDrilldown(\''+c.drill+'\')" style="cursor:pointer;" title="Clique para ver detalhes"><div class="exec-card-lbl">'+c.lbl+' 🔍</div><div class="exec-card-val">'+c.val+'</div><div class="exec-card-wow '+c.wow.cls+'">'+c.wow.txt+' vs período anterior</div></div>').join('');
+  const insights=[];
+  if(mAtual.sla<85)insights.push('<strong>SLA abaixo da meta (85%):</strong> atual '+mAtual.sla.toFixed(1)+'%'+(wSla.cls==='down'?' e em tendência de queda':'')+'. Priorizar chamados fora do SLA.');
+  else insights.push('<strong>SLA dentro da meta:</strong> '+mAtual.sla.toFixed(1)+'% (meta 85%).'+(wSla.cls==='up'?' Tendência positiva.':''));
+  if(mAtual.backlog>50)insights.push('<strong>Backlog elevado:</strong> '+mAtual.backlog+' chamados pendentes. '+wBack.txt+' vs período anterior.');
+  if(mAtual.reab>100)insights.push('<strong>Alta taxa de reabertura:</strong> '+mAtual.reab+' chamados reabertos. Investigar qualidade da resolução (FCR).');
+  if(mAtual.csatAvg<4)insights.push('<strong>CSAT abaixo do esperado:</strong> média '+mAtual.csatAvg.toFixed(2)+' (meta 4.5). Verificar avaliadores críticos.');
+  if(mAtual.avaliados/mAtual.total<0.05)insights.push('<strong>Baixa adesão de avaliações:</strong> apenas '+((mAtual.avaliados/mAtual.total)*100).toFixed(1)+'% dos chamados avaliados. Considerar follow-up pós-atendimento.');
+  /* === Capacidade para novos clientes (cálculo baseado em indicadores) === */
+  const HORAS_DISP_MES=160; /* 8h/dia × 20 dias úteis */
+  const _techs=new Set(),_cli=new Set();let _horasUsadas=0;
+  currentFiltered.forEach(d=>{if(d.tecnico)_techs.add(d.tecnico);if(d.entidade)_cli.add(d.entidade);_horasUsadas+=(d.horas||0);});
+  const _numTechs=Math.max(1,_techs.size);
+  const _numCli=_cli.size;
+  const _meses=(fD&&tD)?Math.max(1,Math.round((tD-fD)/2592e6)):6; /* 2592e6 ms = 30 dias */
+  const _horasDisp=_numTechs*HORAS_DISP_MES*_meses;
+  const _horasPorTicket=(mAtual.total>0&&_horasUsadas>0)?_horasUsadas/mAtual.total:2; /* fallback 2h/ticket */
+  const _horasPorCli=(_numCli>0&&_horasUsadas>0)?_horasUsadas/_numCli:_horasPorTicket*Math.max(1,(mAtual.total>0&&_numCli>0)?mAtual.total/_numCli:1);
+  /* Fator de eficiência conforme SLA: ≥95% → 100% da ociosidade; 85-95% → 70%; <85% → 40% */
+  const _fatorSla=mAtual.sla>=95?1.0:mAtual.sla>=85?0.7:0.4;
+  /* Horas ociosas = (capacidade − usado) × fator SLA */
+  let _horasOciosas=Math.max(0,(_horasDisp-_horasUsadas)*_fatorSla);
+  /* Backlog consome capacidade ociosa (precisa ser absorvido antes de novos clientes) */
+  _horasOciosas=Math.max(0,_horasOciosas-mAtual.backlog*_horasPorTicket);
+  /* Clientes novos = horas ociosas ÷ horas médias por cliente */
+  const _clientesNovos=_horasPorCli>0?Math.floor(_horasOciosas/_horasPorCli):0;
+  insights.push('<strong>Capacidade de expansão:</strong> Com esses indicadores a equipe tem capacidade de atender mais <strong>'+_clientesNovos+'</strong> clientes novos'+(_clientesNovos===0?' (capacidade ociosa esgotada — considerar ampliação do quadro ou otimização de processos)':'')+'.');
+  if(insights.length===0)insights.push('Todos os KPIs dentro das metas. Operação saudável no período.');
+  const il=el('exec-insights-list');if(il)il.innerHTML=insights.map(i=>'<li>'+i+'</li>').join('');
+  }catch(e){console.warn('renderSumarioExecutivo',e);}
+}
+/* === SAÚDE DOS CLIENTES (risco de churn) === */
+function renderSaudeClientes(){
+  try{
+  const grid=el('health-grid');if(!grid)return;
+  if(!currentFiltered.length){grid.innerHTML='';return;}
+  const porCliente={};
+  currentFiltered.forEach(d=>{if(!porCliente[d.entidade])porCliente[d.entidade]={total:0,dentro:0,csat:[],backlog:0};const c=porCliente[d.entidade];c.total++;if(d.withinSLA===true&&!d.isBacklog)c.dentro++;if(d.isBacklog)c.backlog++;if(d.csat!==null)c.csat.push(d.csat);});
+  const arr=Object.keys(porCliente).map(k=>{
+    const c=porCliente[k];
+    const nb=c.total-c.backlog;
+    const sla=nb>0?(c.dentro/nb*100):100;
+    const csatAvg=c.csat.length>0?(c.csat.reduce((a,b)=>a+b,0)/c.csat.length):5;
+    const backlogRatio=c.total>0?(c.backlog/c.total*100):0;
+    const score=(sla*0.4)+(csatAvg/5*100*0.3)+((100-backlogRatio)*0.3);
+    let risco='healthy';
+    if(score<60)risco='critical';
+    else if(score<75)risco='attention';
+    return {nome:k,score:score,sla:sla,csat:csatAvg,backlog:c.backlog,total:c.total,risco:risco};
+  });
+  arr.sort((a,b)=>a.score-b.score);
+  const label={healthy:'✅ Saudável',attention:'⚠️ Atenção',critical:'🔴 Crítico'};
+  grid.innerHTML=arr.map(c=>{
+    const valColor=c.risco==='healthy'?'var(--success)':c.risco==='attention'?'var(--warn)':'var(--danger)';
+    return '<div class="health-card '+c.risco+'" onclick="openClientUniversalModal(\''+escapeStr(c.nome)+'\',\'cliente\')"><div class="health-card-title">'+cleanEntityName(c.nome)+'</div><div class="health-card-score" style="color:'+valColor+';">'+c.score.toFixed(0)+'</div><div style="font-size:11px;color:'+valColor+';font-weight:600;margin-bottom:6px;">'+label[c.risco]+'</div><div class="health-card-metrics">SLA: '+c.sla.toFixed(0)+'% · CSAT: '+c.csat.toFixed(1)+'<br>Backlog: '+c.backlog+' · Total: '+c.total+' chamados</div></div>';
+  }).join('');
+  }catch(e){console.warn('renderSaudeClientes',e);}
 }
 function openExportPdfPopup(id,label){
   const elm=el(id);if(!elm)return;showLoadingOverlay('GERANDO PDF...');
@@ -2390,6 +3116,8 @@ const participantes=el('visita-participantes').value.trim();
   const obs=el('visita-obs').value.trim();
   const status=el('visita-status').value;
   const gerarPlano=el('visita-gerar-plano').checked;
+  const desloc=el('visita-desloc')?parseFloat(el('visita-desloc').value)||0:0;
+  const atend=el('visita-atend')?parseFloat(el('visita-atend').value)||0:0;
   if(!cliente||!data){alert('Cliente e Data são obrigatórios.');return;}
   let planoData=null;
   if(gerarPlano){
@@ -2401,7 +3129,7 @@ const participantes=el('visita-participantes').value.trim();
     planoData={cliente,titulo,porque:el('visita-plano-porque').value.trim(),descricaoGeral:'',onde:el('visita-plano-onde').value.trim(),responsavel,prazo,prioridade:el('visita-plano-prioridade').value,descricao,custo:el('visita-plano-custo').value,status:el('visita-plano-status').value,percentual:parseInt(el('visita-plano-percentual').value)||0,evidencias:el('visita-plano-evidencias').value.trim()};
   }
   const visitaId=id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  const visita={id:visitaId,cliente,data,hora,local,linkGps:linkGps,participantes,objetivo,obs,status,gerouPlano:gerarPlano,anexos:[]};
+  const visita={id:visitaId,cliente,data,hora,local,linkGps:linkGps,participantes,objetivo,obs,status,desloc,atend,gerouPlano:gerarPlano,anexos:[]};
   let visitas=getVisitas();
   const index=visitas.findIndex(v=>v.id===visita.id);
   if(index!==-1)visitas[index]=visita;else visitas.push(visita);
@@ -2427,6 +3155,8 @@ el('visita-participantes').value=visita.participantes||'';
   el('visita-objetivo').value=visita.objetivo||'';
   el('visita-obs').value=visita.obs||'';
   el('visita-status').value=visita.status||'Planejada';
+  if(el('visita-desloc'))el('visita-desloc').value=visita.desloc||'';
+  if(el('visita-atend'))el('visita-atend').value=visita.atend||'';
   const vgp=el('visita-gerar-plano');if(vgp)vgp.checked=visita.gerouPlano||false;
   const vpc=el('visita-plano-container');if(vpc){vpc.style.display='none';vpc.classList.remove('visible');}
   preencherSelectClientesVisita();
@@ -2774,6 +3504,36 @@ document.addEventListener('mousemove', function(e){
   lo.style.setProperty('--mx', x + 'px');
   lo.style.setProperty('--my', y + 'px');
 });
+
+
+/* ====== MOBILE: Toggle Sidebar ====== */
+function toggleSidebarMobile(){
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  if(!sidebar || !overlay) return;
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('active');
+}
+/* Fechar sidebar ao clicar num item de menu (mobile) */
+document.addEventListener('click', function(e){
+  if(window.innerWidth > 768) return;
+  if(e.target.closest('.nav-item')){
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    if(sidebar && sidebar.classList.contains('open')){
+      sidebar.classList.remove('open');
+      overlay.classList.remove('active');
+    }
+  }
+});
+/* Mostrar/ocultar botão hamburger baseado no tamanho da tela */
+function atualizarMenuMobile(){
+  const btn = document.getElementById('mobile-menu-btn');
+  if(!btn) return;
+  btn.style.display = window.innerWidth <= 768 ? 'flex' : 'none';
+}
+window.addEventListener('resize', atualizarMenuMobile);
+window.addEventListener('load', atualizarMenuMobile);
 
 console.log('✅ PREMIUM ENHANCEMENTS v2.0 instalado: dark mode + ripple + animated counters + slide-in modals');
 
@@ -4008,8 +4768,17 @@ window.processFileRows = function(rows){
     let techs = rawTech ? rawTech.split(/<br>/i).map(t=>t.trim()).filter(t=>t) : [''];
     let rawTeam = row[teamCol] ? String(row[teamCol]).trim() : '';
     let teams = rawTeam ? rawTeam.split('+').map(t=>t.trim()).filter(t=>t) : ['Central de Suporte'];
+    /* Classifica modalidade e nível de atendimento para KPIs de governança */
+    const STATUS_ENCERRADO=['fechado','encerrado','solucionado'];
+    const isEncerrado = STATUS_ENCERRADO.some(s=>rawStatus.toLowerCase().includes(s));
     techs.forEach(te => teams.forEach(tm => {
-      globalData.push({id:ticketId,titulo:row[titleCol]||'Sem Título',entidade:row[entityCol]||'Inovit',dataAbertura:openParsed,dataSolucao:closeParsed,tipo:row[typeCol]||'Requisição',categoria:fullCat,servico:row[serviceCol]||'N/A',ofertaServico:row[offerCol]||'N/A',tecnico:te,equipe:tm,duracao:duracao,csat:csatVal,withinSLA:withinSLA,isBacklog:isBacklog,requerente:row[reqCol]?String(row[reqCol]).trim():'Usuário Anônimo',status:rawStatus});
+      const nivelEq = (tm||'').toUpperCase().trim();
+      let modalidade='Outros', nivel='N/D', isEscalonado=false;
+      if(nivelEq==='N1'){modalidade='Remoto';nivel='N1';isEscalonado=false;}
+      else if(nivelEq==='N2'){modalidade='Remoto';nivel='N2';isEscalonado=true;}
+      else if(nivelEq==='N3'){modalidade='Presencial';nivel='N3';isEscalonado=true;}
+      else if(nivelEq==='OFICINA'){modalidade='Presencial';nivel='OFICINA';isEscalonado=true;}
+      globalData.push({id:ticketId,titulo:row[titleCol]||'Sem Título',entidade:cleanEntityName(row[entityCol]),dataAbertura:openParsed,dataSolucao:closeParsed,tipo:row[typeCol]||'Requisição',categoria:fullCat,servico:row[serviceCol]||'N/A',ofertaServico:row[offerCol]||'N/A',tecnico:te,equipe:tm,nivel:nivel,modalidade:modalidade,isEscalonado:isEscalonado,isEncerrado:isEncerrado,duracao:duracao,csat:csatVal,withinSLA:withinSLA,isBacklog:isBacklog,requerente:row[reqCol]?String(row[reqCol]).trim():'Usuário Anônimo',status:rawStatus});
     }));
   });
 };
@@ -4058,6 +4827,7 @@ function getEquipesUnicas(){
 
 /* 2) Renderizar botões de equipe */
 function renderBotoesEquipe(){
+  try{
   const panel = el('panel-tecnicos');
   if(!panel) return;
   
@@ -4122,10 +4892,11 @@ function renderBotoesEquipe(){
     bar.appendChild(btn);
   });
   
-  /* Insere após a barra de pesquisa */
-  const search = panel.querySelector('.search-bar-container');
-  if(search) search.after(bar);
-  else panel.querySelector('.panel-header').after(bar);
+   /* Insere após a barra de pesquisa */
+   const search = panel.querySelector('.search-bar-container');
+   if(search) search.after(bar);
+   else panel.querySelector('.panel-header').after(bar);
+  }catch(e){console.warn('renderBotoesEquipe',e);}
 }
 
 /* 3) Modal de Relatório de Produtividade da Equipe */
@@ -4200,7 +4971,7 @@ function abrirRelatorioEquipe(equipe){
         <h2 style="font-weight:700; font-size:26px; color:var(--blue-dark);">👥 Relatório de Produtividade — ${equipe}</h2>
 <div class="panel-actions" data-html2canvas-ignore="true" style="display:flex; gap:8px;">
 <button class="btn-secondary" onclick="exportPanelToJPG('modal-relatorio-equipe','Relatorio_Equipe_${equipe}')">JPG</button>
-<button class="btn-secondary" onclick="openExportPdfPopup('modal-relatorio-equipe','Relatorio_Equipe_${equipe}')">PDF</button>
+<button class="btn-secondary" onclick="exportToPrintPDF('modal-relatorio-equipe','Relatorio_Equipe_${equipe}')">PDF</button>
 <button onclick="document.getElementById('modal-relatorio-equipe').remove(); document.body.style.overflow='auto';" style="padding:8px 20px; border-radius:40px; border:1px solid var(--border-color); background:var(--glass-bg); cursor:pointer; font-weight:500;">Fechar</button>
 </div>
       </div>
@@ -4439,7 +5210,7 @@ function injetarBotoesExport(modalId, label){
     const btnPdf = document.createElement('button');
     btnPdf.className = 'btn-secondary';
     btnPdf.textContent = 'PDF';
-    btnPdf.onclick = function(){ openExportPdfPopup(modalId, label); };
+    btnPdf.onclick = function(){ exportToPrintPDF(modalId, label); };
     btnContainer.appendChild(btnPdf);
   }
   
@@ -4665,5 +5436,34 @@ window.salvarAtendente=function(){const nome=document.getElementById('att-nome')
 window.removerAtendente=function(nome){if(!confirm('Remover atendente '+nome+'?'))return;const atendentes=getAtendentes();delete atendentes[nome];saveAtendentes(atendentes);renderGestaoAtendentes();};
 window.adicionarEquipe=function(){const nome=document.getElementById('nova-equipe-nome').value.trim();const niveis=document.getElementById('nova-equipe-niveis').value.split(',').map(n=>n.trim()).filter(n=>n);if(!nome){alert('Digite o nome da equipe.');return;}const equipes=getEquipes();equipes[nome]=niveis.length?niveis:['N1','N2','N3'];saveEquipes(equipes);alert('✅ Equipe '+nome+' criada!');document.getElementById('nova-equipe-nome').value='';renderGestaoAtendentes();};
 </script>  
+
+<!-- Service Worker para PWA (instalável no Windows) -->
+<script>
+if('serviceWorker' in navigator){
+  const swCode = `
+    const CACHE_NAME = 'inovit-hub-v1';
+    self.addEventListener('install', e => { self.skipWaiting(); });
+    self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+    self.addEventListener('fetch', e => {
+      if(e.request.method !== 'GET') return;
+      e.respondWith(
+        fetch(e.request).then(response => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone));
+          return response;
+        }).catch(() => caches.match(e.request))
+      );
+    });
+  `;
+  const blob = new Blob([swCode], {type:'application/javascript'});
+  const url = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(url).catch(()=>{});
+}
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  window.__deferredPrompt = e;
+});
+</script>
+
 </body>
 </html>
