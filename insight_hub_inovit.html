@@ -1413,6 +1413,7 @@ input:focus,textarea:focus,select:focus{
 </div></div>
 <div id="modal-tech-client-tickets" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="tech-client-tickets-title"></h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-tech-client-tickets')">Fechar</button></div></div><div class="modern-table-container"><table class="modern-table" id="tech-client-tickets-table"><thead><tr><th>ID</th><th>Título</th><th>Abertura</th><th>Solução</th><th>CSAT</th><th>SLA</th></tr></thead><tbody id="tech-client-tickets-tbody"></tbody></table></div><div class="pagination-container"><span class="info" id="tech-client-tickets-info"></span><div class="pagination-buttons" id="tech-client-tickets-buttons"></div></div></div></div>
 <div id="modal-requester-tickets" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="requester-tickets-title"></h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-requester-tickets')">Fechar</button></div></div><div class="modern-table-container"><table class="modern-table" id="requester-tickets-table"><thead><tr><th>ID</th><th>Título</th><th>Abertura</th><th>Solução</th><th>Categoria</th><th>Técnico</th></tr></thead><tbody id="requester-tickets-tbody"></tbody></table></div><div class="pagination-container"><span class="info" id="requester-tickets-info"></span><div class="pagination-buttons" id="requester-tickets-buttons"></div></div></div></div>
+<div id="modal-kpi-detail" class="modal-fullscreen"><div class="modal-container"><div class="modal-hdr"><h2 class="modal-title" id="kpi-detail-title"></h2><div class="panel-actions" data-html2canvas-ignore="true"><button class="modal-close" onclick="closeModal('modal-kpi-detail')">Fechar</button></div></div><div class="modern-table-container"><table class="modern-table" id="kpi-detail-table"><thead><tr><th>ID</th><th>Título</th><th>Abertura</th><th>Solução</th><th>Duração (h)</th><th>Técnico</th><th>SLA</th></tr></thead><tbody id="kpi-detail-tbody"></tbody></table></div><div class="pagination-container"><span class="info" id="kpi-detail-info"></span><div class="pagination-buttons" id="kpi-detail-buttons"></div></div></div></div>
 <div id="modal-plano-acao" class="modal-fullscreen"><div class="modal-container" style="max-width:700px;"><div class="modal-hdr"><h2 class="modal-title" id="modal-plano-title">📋 Plano de Ação</h2><button class="modal-close" onclick="closeModal('modal-plano-acao')">Fechar</button></div>
 <form id="form-plano-acao" onsubmit="return false;">
 <input type="hidden" id="plano-id">
@@ -1873,6 +1874,8 @@ const map={};localSet.forEach(d=>{if(!d.tecnico)return;if(!map[d.tecnico])map[d.
 Object.keys(map).sort((a,b)=>map[b].vol-map[a].vol).forEach(t=>{
 const m=map[t];const considered=m.vol-m.backlog;const sla=considered>0?((m.dentro/considered)*100).toFixed(1):"100.0";
 const card=document.createElement('div');card.className='client-summary-card';card.setAttribute('onclick',"openTechnicianDetail('"+escapeStr(t)+"')");
+  /* Backup: addEventListener direto (mais robusto que atributo onclick) */
+  card.addEventListener('click',function(ev){ev.stopPropagation();if(typeof openTechnicianDetail==='function'){openTechnicianDetail(t);}else{alert('Função openTechnicianDetail não encontrada');}});
 const attInfo=DB.atendentes&&DB.atendentes[t]?DB.atendentes[t]:null;
 const equipeLabel=attInfo?attInfo.equipe:'Central de Suporte';
 const nivelLabel=attInfo?attInfo.nivel:'N1';
@@ -1975,7 +1978,7 @@ window.__catData=Object.values(cMap).sort((a,b)=>b.vol-a.vol).slice(0,20).map(r=
   renderCats();
   regTable('modal-client-table-tickets',{data:window.__catData,extractors:[r=>r.vol,r=>r.cat,r=>r.pct],render:renderCats});
   if(el('chart-client-sla-trend')){if(chartInstances.clientSlaTrend){chartInstances.clientSlaTrend.destroy();delete chartInstances.clientSlaTrend;}const mesesArr=[];const now=new Date();for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);mesesArr.push({y:d.getFullYear(),m:d.getMonth(),label:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][d.getMonth()]+'/'+String(d.getFullYear()).slice(2)});}const vals=mesesArr.map(mm=>{const rr=globalData.filter(d=>d.entidade===clientKey&&!d.isBacklog&&d.dataAbertura.ano===mm.y&&d.dataAbertura.mes===mm.m+1);const den=rr.filter(d=>d.withinSLA===true).length;return rr.length?+((den/rr.length)*100).toFixed(1):null;});chartInstances.clientSlaTrend=new Chart(el('chart-client-sla-trend'),{type:'line',data:{labels:mesesArr.map(m=>m.label),datasets:[{label:'SLA %',data:vals,borderColor:'#4B7BEC',backgroundColor:'rgba(75,123,236,0.15)',fill:true,tension:0.3,spanGaps:true}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:100}},plugins:{legend:{display:false},datalabels:{display:false}}},plugins:[ChartDataLabels]});}
-  setHTML('modal-client-kpis','<div class="kpi-card"><div class="kpi-lbl">Atendidos</div><div class="kpi-val">'+(total-backlog)+'</div></div><div class="kpi-card"><div class="kpi-lbl">SLA</div><div class="kpi-val">'+sla+'%</div></div><div class="kpi-card"><div class="kpi-lbl">Backlog</div><div class="kpi-val">'+backlog+'</div></div><div class="kpi-card"><div class="kpi-lbl">Técnicos</div><div class="kpi-val">'+techs+'</div></div><div class="kpi-card"><div class="kpi-lbl">Média h/chamado</div><div class="kpi-val">'+avgH+'h</div></div><div class="kpi-card"><div class="kpi-lbl">Totais</div><div class="kpi-val">'+total+'</div></div><div class="kpi-card"><div class="kpi-lbl">CSAT</div><div class="kpi-val">'+mediaCsat+'</div></div><div class="kpi-card"><div class="kpi-lbl">Dentro/Fora</div><div class="kpi-val" style="font-size:18px;">'+dentro+' / '+fora+'</div></div>');
+  setHTML('modal-client-kpis','<div class="kpi-card" onclick="openKpiDetail(\''+escapeStr(clientKey)+'\',\'atendidos\',\'Atendidos\')" style="cursor:pointer;"><div class="kpi-lbl">Atendidos</div><div class="kpi-val">'+(total-backlog)+'</div></div>'+'<div class="kpi-card" onclick="openKpiDetail(\''+escapeStr(clientKey)+'\',\'sla\',\'Dentro do SLA\')" style="cursor:pointer;"><div class="kpi-lbl">SLA</div><div class="kpi-val">'+sla+'%</div></div>'+'<div class="kpi-card" onclick="openKpiDetail(\''+escapeStr(clientKey)+'\',\'backlog\',\'Backlog\')" style="cursor:pointer;"><div class="kpi-lbl">Backlog</div><div class="kpi-val">'+backlog+'</div></div>'+'<div class="kpi-card" onclick="scrollToSection(\'modal-client-teams-container\')" style="cursor:pointer;"><div class="kpi-lbl">Técnicos</div><div class="kpi-val">'+techs+'</div></div>'+'<div class="kpi-card" onclick="openKpiDetail(\''+escapeStr(clientKey)+'\',\'media\',\'Chamados por Duração\')" style="cursor:pointer;"><div class="kpi-lbl">Média h/chamado</div><div class="kpi-val">'+avgH+'h</div></div>'+'<div class="kpi-card" onclick="openKpiDetail(\''+escapeStr(clientKey)+'\',\'totais\',\'Todos os Chamados\')" style="cursor:pointer;"><div class="kpi-lbl">Totais</div><div class="kpi-val">'+total+'</div></div>'+'<div class="kpi-card" onclick="openKpiDetail(\''+escapeStr(clientKey)+'\',\'csat\',\'Avaliações CSAT\')" style="cursor:pointer;"><div class="kpi-lbl">CSAT</div><div class="kpi-val">'+mediaCsat+'</div></div>'+'<div class="kpi-card" onclick="openKpiDetail(\''+escapeStr(clientKey)+'\',\'fora\',\'Fora do SLA\')" style="cursor:pointer;"><div class="kpi-lbl">Dentro/Fora</div><div class="kpi-val" style="font-size:18px;">'+dentro+' / '+fora+'</div></div>');
   const m=el('modal-client-universal');if(m)m.style.display='block';
   document.body.style.overflow='hidden';
 }
@@ -2025,7 +2028,54 @@ function openClientTicketsWithTime(clientKey){
   const m=el('modal-client-tickets-time');if(m)m.style.display='block';
   document.body.style.overflow='hidden';
 }
+function scrollToSection(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  target.scrollIntoView({behavior:'smooth',block:'center'});
+  const orig=target.style.boxShadow;
+  target.style.transition='box-shadow 0.4s ease';
+  target.style.boxShadow='0 0 0 3px var(--blue-primary)';
+  setTimeout(()=>{target.style.boxShadow=orig;},1800);
+}
+function openKpiDetail(clientKey,metricType,metricLabel){
+  let tickets=globalData.filter(d=>d.entidade===clientKey);
+  const seen=new Set();
+  tickets=tickets.filter(d=>{if(seen.has(d.id))return false;seen.add(d.id);return true;});
+  switch(metricType){
+    case 'atendidos':tickets=tickets.filter(d=>!d.isBacklog);break;
+    case 'sla':tickets=tickets.filter(d=>!d.isBacklog&&d.withinSLA===true);break;
+    case 'backlog':tickets=tickets.filter(d=>d.isBacklog);break;
+    case 'media':tickets=tickets.slice().sort((a,b)=>(b.duracao||0)-(a.duracao||0));break;
+    case 'totais':break;
+    case 'csat':tickets=tickets.filter(d=>d.csat!==null);break;
+    case 'fora':tickets=tickets.filter(d=>!d.isBacklog&&d.withinSLA===false);break;
+  }
+  if(!tickets.length){alert('Nenhum chamado encontrado para esta métrica.');return;}
+  setText('kpi-detail-title',metricLabel+' \u2013 '+cleanEntityName(clientKey)+' ('+tickets.length+' chamados)');
+  const tbody=el('kpi-detail-tbody');if(!tbody)return;
+  const ps=50;let cp=0;const tp=Math.ceil(tickets.length/ps);
+  function rp(page){
+    cp=page;const s=page*ps,e=Math.min(s+ps,tickets.length);
+    tbody.innerHTML='';
+    tickets.slice(s,e).forEach(d=>{
+      const tr=document.createElement('tr');
+      tr.className='clickable-row';
+      tr.setAttribute('onclick',"openTicketDetail('"+escapeStr(d.id)+"')");
+      const slaBadge=d.isBacklog?'<span class="status-badge warn">BACKLOG</span>':(d.withinSLA===true?'<span class="status-badge success">DENTRO</span>':'<span class="status-badge danger">FORA</span>');
+      tr.innerHTML='<td style="font-family:\'JetBrains Mono\';">'+d.id+'</td><td style="max-width:300px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">'+d.titulo+'</td><td>'+d.dataAbertura.dia+'/'+d.dataAbertura.mes+'/'+d.dataAbertura.ano+'</td><td>'+(d.dataSolucao?d.dataSolucao.dia+'/'+d.dataSolucao.mes+'/'+d.dataSolucao.ano:'ABERTO')+'</td><td style="font-family:\'JetBrains Mono\'; font-weight:600;">'+(d.duracao||0).toFixed(2)+'h</td><td>'+(d.tecnico||'N/A')+'</td><td>'+slaBadge+'</td>';
+      tbody.appendChild(tr);
+    });
+    setHTML('kpi-detail-info','Mostrando '+(tickets.length>0?s+1:0)+'\u2013'+e+' de '+tickets.length);
+    setHTML('kpi-detail-buttons','<button onclick="kpiPage('+(cp-1)+')" '+(cp===0?'disabled':'')+'>\u25C0</button><span style="padding:4px 12px;">'+(tp>0?cp+1:0)+' / '+(tp||1)+'</span><button onclick="kpiPage('+(cp+1)+')" '+(cp>=tp-1?'disabled':'')+'>\u25B6</button>');
+  }
+  window.kpiPage=p=>{if(p<0||p>=tp)return;rp(p);};
+  rp(0);
+  regTable('kpi-detail-table',{data:tickets,extractors:[r=>r.id,r=>r.titulo,r=>r.dataAbertura,r=>r.dataSolucao,r=>r.duracao,r=>r.tecnico,r=>(r.isBacklog?'BACKLOG':(r.withinSLA?'DENTRO':'FORA'))],render:()=>rp(0)});
+  const m=el('modal-kpi-detail');if(m)m.style.display='block';
+  document.body.style.overflow='hidden';
+}
 function openTechnicianDetail(techKey){
+  try{
   const rows=currentFiltered.filter(d=>d.tecnico===techKey);
   if(!rows.length){alert('Técnico não encontrado no período filtrado.');return;}
   setText('technician-detail-title','Técnico: '+techKey+' ('+rows.length+' chamados)');
@@ -2047,6 +2097,7 @@ function openTechnicianDetail(techKey){
   regTable('tech-tickets-table',{data:rows,extractors:[r=>r.id,r=>r.entidade,r=>r.titulo,r=>r.dataSolucao,r=>(r.duracao||0),r=>r.csat,r=>r.requerente],render:()=>rp(0)});
   const m=el('modal-technician-detail');if(m)m.style.display='block';
   document.body.style.overflow='hidden';
+  }catch(err){console.error('openTechnicianDetail error:',err);alert('Erro ao abrir detalhe do técnico: '+err.message);}
 }
 function openTechEvaluatedTickets(techKey){
   const ev=currentFiltered.filter(d=>d.tecnico===techKey&&d.csat!==null);
@@ -3830,7 +3881,7 @@ function gerarRelatorioTodasEquipes(localSet){
   html += '<div class="modern-table-container" style="margin-bottom:28px;"><table class="modern-table"><thead><tr><th>Equipe</th><th>Técnicos</th><th>Chamados</th><th>SLA</th><th>CSAT</th><th>Horas</th><th>Clientes</th><th>Backlog</th></tr></thead><tbody>';
   equipes.forEach(eq => {
     const m = equipeMap[eq]; const cons = m.vol - m.backlog; const sla = cons > 0 ? ((m.dentro/cons)*100).toFixed(1) : '100.0'; const csat = m.cc > 0 ? (m.cs/m.cc).toFixed(2) : 'N/A';
-    html += '<tr style="cursor:pointer;" onclick="closeModal(\'modal-relatorio-filtro\');abrirRelatorioEquipe(\''+escapeStr(eq)+'\')"><td style="font-weight:600;">'+eq+'</td><td>'+m.techs.size+'</td><td style="font-family:JetBrains Mono;font-weight:600;">'+m.vol+'</td><td style="color:'+(parseFloat(sla)>=85?'var(--success)':'var(--warn)')+';font-weight:600;">'+sla+'%</td><td style="color:var(--purple);">'+(csat!=='N/A'?'⭐ ':'')+csat+'</td><td style="font-family:JetBrains Mono;">'+m.horas.toFixed(0)+'h</td><td>'+m.clientes.size+'</td><td>'+(m.backlog>0?'<span style="color:var(--warn);">'+m.backlog+'</span>':'—')+'</td></tr>';
+    html += '<tr style="cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background=\'rgba(75,123,236,0.08)\'" onmouseout="this.style.background=\'\'" onclick="closeModal(\'modal-relatorio-filtro\');abrirRelatorioEquipe(\''+escapeStr(eq)+'\')"><td style="font-weight:600;">▸ '+eq+'</td><td>'+m.techs.size+'</td><td style="font-family:JetBrains Mono;font-weight:600;">'+m.vol+'</td><td style="color:'+(parseFloat(sla)>=85?'var(--success)':'var(--warn)')+';font-weight:600;">'+sla+'%</td><td style="color:var(--purple);">'+(csat!=='N/A'?'⭐ ':'')+csat+'</td><td style="font-family:JetBrains Mono;">'+m.horas.toFixed(0)+'h</td><td>'+m.clientes.size+'</td><td>'+(m.backlog>0?'<span style="color:var(--warn);">'+m.backlog+'</span>':'—')+'</td></tr>';
   });
   html += '</tbody></table></div>';
   
@@ -3838,7 +3889,7 @@ function gerarRelatorioTodasEquipes(localSet){
   html += '<div class="modern-table-container"><table class="modern-table"><thead><tr><th style="width:50px;">Rank</th><th>Técnico</th><th>Equipe</th><th>Chamados</th><th>SLA</th><th>CSAT</th><th>Horas</th><th>Clientes</th></tr></thead><tbody>';
   techRanking.forEach((t, i) => {
     const slaTxt = t.sla.toFixed(1)+'%'; const csatTxt = t.csat > 0 ? '⭐ '+t.csat.toFixed(2) : '—'; const medalha = i===0?'🥇':(i===1?'🥈':(i===2?'🥉':''));
-    html += '<tr style="cursor:pointer;" onclick="closeModal(\'modal-relatorio-filtro\');openTechnicianDetail(\''+escapeStr(t.tec)+'\')"><td style="font-family:JetBrains Mono;font-weight:700;">'+medalha+'#'+(i+1)+'</td><td style="font-weight:600;">'+t.tec+'</td><td><span style="background:rgba(75,123,236,0.10);color:var(--indigo);padding:2px 10px;border-radius:40px;font-size:11px;font-weight:600;">'+t.equipe+'</span></td><td style="font-family:JetBrains Mono;font-weight:700;">'+t.vol+'</td><td style="color:'+(parseFloat(slaTxt)>=85?'var(--success)':'var(--warn)')+';font-weight:600;">'+slaTxt+'</td><td style="color:var(--purple);">'+csatTxt+'</td><td style="font-family:JetBrains Mono;">'+t.horas.toFixed(1)+'h</td><td>'+t.clientes+'</td></tr>';
+    html += '<tr style="cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background=\'rgba(75,123,236,0.08)\'" onmouseout="this.style.background=\'\'" onclick="closeModal(\'modal-relatorio-filtro\');openTechnicianDetail(\''+escapeStr(t.tec)+'\')"><td style="font-family:JetBrains Mono;font-weight:700;">'+medalha+'▸ #'+(i+1)+'</td><td style="font-weight:600;">'+t.tec+'</td><td><span style="background:rgba(75,123,236,0.10);color:var(--indigo);padding:2px 10px;border-radius:40px;font-size:11px;font-weight:600;">'+t.equipe+'</span></td><td style="font-family:JetBrains Mono;font-weight:700;">'+t.vol+'</td><td style="color:'+(parseFloat(slaTxt)>=85?'var(--success)':'var(--warn)')+';font-weight:600;">'+slaTxt+'</td><td style="color:var(--purple);">'+csatTxt+'</td><td style="font-family:JetBrains Mono;">'+t.horas.toFixed(1)+'h</td><td>'+t.clientes+'</td></tr>';
   });
   html += '</tbody></table></div>';
   
@@ -3985,13 +4036,8 @@ if(_origAbrirRelatorioFiltro){
     setTimeout(registrarTodasTabelasRelatorio, 200);
   };
 }
-const _origAbrirDrilldownRelatorio = window.abrirDrilldownRelatorio;
-if(_origAbrirDrilldownRelatorio){
-  window.abrirDrilldownRelatorio = function(tipo){
-    _origAbrirDrilldownRelatorio(tipo);
-    setTimeout(registrarTodasTabelasRelatorio, 200);
-  };
-}
+/* Primeiro override removido — causava double-wrapping com o segundo.
+   O segundo override (abaixo) já chama registrarTodasTabelasRelatorio. */
 const _origAbrirRelatorioEquipe = window.abrirRelatorioEquipe;
 if(_origAbrirRelatorioEquipe){
   window.abrirRelatorioEquipe = function(eq){
@@ -4175,7 +4221,7 @@ function abrirRelatorioFiltro(tipo, categoria){
       html += '<h3 style="font-size:18px;font-weight:600;color:var(--blue-dark);margin:24px 0 12px;font-family:Poppins;">📋 Ranking</h3>';
       html += '<div class="modern-table-container"><table class="modern-table"><thead><tr><th>Rank</th><th>Técnico</th><th>Motivos</th><th>Chamados</th><th>SLA</th><th>CSAT</th></tr></thead><tbody>';
       destaques.forEach((d,i)=>{
-        html += '<tr ><td>#'+(i+1)+'</td><td>⭐ '+d.tec+'</td><td>'+d.motivos.map(m=>'<span style="background:rgba(255,193,7,0.20);color:#B8860B;padding:2px 8px;border-radius:40px;font-size:11px;margin:1px;display:inline-block;">'+m+'</span>').join('')+'</td><td>'+d.vol+'</td><td>'+d.sla.toFixed(1)+'%</td><td>'+(d.csat>0?'⭐ '+d.csat.toFixed(2):'—')+'</td></tr>';
+        html += '<tr style="cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background=\'rgba(75,123,236,0.08)\'" onmouseout="this.style.background=\'\'" onclick="closeModal(\'modal-relatorio-filtro\');openTechnicianDetail(\''+escapeStr(d.tec)+'\')"><td style="font-family:JetBrains Mono;font-weight:700;">▸ #'+(i+1)+'</td><td style="font-weight:600;">⭐ '+d.tec+'</td><td>'+d.motivos.map(m=>'<span style="background:rgba(255,193,7,0.20);color:#B8860B;padding:2px 8px;border-radius:40px;font-size:11px;margin:1px;display:inline-block;">'+m+'</span>').join('')+'</td><td style="font-family:JetBrains Mono;font-weight:700;">'+d.vol+'</td><td style="color:'+(d.sla>=85?'var(--success)':'var(--warn)')+';font-weight:600;">'+d.sla.toFixed(1)+'%</td><td style="color:var(--purple);">'+(d.csat>0?'⭐ '+d.csat.toFixed(2):'—')+'</td></tr>';
       });
       html += '</tbody></table></div>';
     }
